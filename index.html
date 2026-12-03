@@ -246,6 +246,7 @@ dialog .dh{padding:16px 16px 6px;flex:none}
 dialog .df{flex:none;padding:10px 16px 14px;border-top:1px solid var(--color-rule);flex-wrap:nowrap}
 dialog .df .btn{flex:1}dialog .df .btn.danger{flex:none}
 dialog textarea{min-height:64px}
+body:not([data-page=today]) .quick{display:none}body:not([data-page=today]) .top-in{padding:0}body:not([data-page=today]) .top{border:0}body:not([data-page=today]) main{padding-top:calc(12px + env(safe-area-inset-top))}dialog:focus{outline:0}
 .toolbar h1{white-space:nowrap;font-size:22px}.toolbar:has(h1):has(input) h1{flex:1 0 100%!important}
 dialog .acts:has([data-term],[data-m]) .btn,dialog .db .acts .btn.sm{flex:1;padding-inline:0;white-space:nowrap}
 dialog[open]{animation:sheet .32s cubic-bezier(.32,.72,0,1)}
@@ -366,7 +367,7 @@ function md(s){if(!s)return '—';var d=C.parseYmd(s);return s+' 周'+C.WD[d.get
 function tag(l){var s=st(l);return '<span class="tag '+s.key+'">'+esc(s.label)+'</span>'}
 
 /* ---------- 弹窗 ---------- */
-function dlg(html){var d=document.createElement('dialog');d.innerHTML=html;document.body.appendChild(d);d.addEventListener('close',function(){d.remove()});d.showModal();return d}
+function dlg(html){var d=document.createElement('dialog');d.innerHTML=html;document.body.appendChild(d);d.addEventListener('close',function(){d.remove()});var co=matchMedia('(pointer:coarse)').matches;if(co){d.tabIndex=-1;d.setAttribute('autofocus','')}d.showModal();if(co){d.focus();var ae=document.activeElement;if(ae&&ae!==d&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))ae.blur()}return d}
 function alertBox(t,m){dlg('<div class="dh">'+esc(t)+'</div><div class="db">'+esc(m)+'</div><form method="dialog" class="df"><button class="btn pri">知道了</button></form>')}
 function confirmBox(t,m,okText,fn){var d=dlg('<div class="dh">'+esc(t)+'</div><div class="db">'+esc(m)+'</div><div class="df"><button class="btn" data-x>取消</button><button class="btn danger solid" data-ok>'+esc(okText)+'</button></div>');
   $('[data-x]',d).onclick=function(){d.close()};$('[data-ok]',d).onclick=function(){d.close();fn()};$('[data-x]',d).focus()}
@@ -544,6 +545,7 @@ var TABS=[['today','今天',pToday],['customers','客户',pCustomers],['loans','
 function render(){if(!db.banks)db.banks=[];var t=TABS.find(function(x){return x[0]===ui.tab})||TABS[0];
   $('#nav').innerHTML=TABS.map(function(x){return '<button data-tab="'+x[0]+'"'+(x[0]===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(NAVI[x[0]]||'')+'"/></svg><span>'+x[1]+'</span></button>'}).join('');
   var act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
+  document.body.dataset.page=t[0];
   $('#main').innerHTML=t[2]();
   var bk=db.lastBackup?C.diffDays(db.lastBackup,TODAY):null;
   if(t[0]==='today'&&!db.demo&&db.loans.length+db.banks.length+db.plans.length&&(bk==null||bk>7))$('#main').insertAdjacentHTML('afterbegin','<div class="note bkwarn"><span>'+(bk==null?'还没有备份过。':'已经 '+bk+' 天没备份。')+'数据只存在这台设备里。</span><button class="btn sm pri" data-act="backup">现在备份</button></div>');
