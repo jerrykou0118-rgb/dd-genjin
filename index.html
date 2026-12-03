@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="典当跟进">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>典当客户跟进</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(95% 0.02 300); --color-paper-2: oklch(92% 0.03 300); --color-paper-3: oklch(89% 0.035 300);
+  --color-ink: oklch(18% 0.02 300); --color-ink-2: oklch(28% 0.03 300); --color-muted: oklch(46% 0.05 300);
+  --color-rule: oklch(84% 0.04 300); --color-rule-2: oklch(70% 0.08 295);
+  --color-accent: oklch(50% 0.25 290); --color-accent-deep: oklch(43% 0.22 290); --color-accent-soft: oklch(86% 0.08 295);
+  --color-accent-ink: oklch(97% 0.01 300); --color-focus: oklch(50% 0.25 290);
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: tint accent con=10 */
+[data-slot]:has(> img) { isolation: isolate; background: color-mix(in oklab, var(--color-accent), white 82%); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; }
+[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: color-mix(in oklab, var(--color-accent), black 55%); mix-blend-mode: lighten; pointer-events: none; }
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Ultraviolet (deal 1/3, seed violet-purple-app-dashboard-2e3f·ffd47d9c·2026-11-28·r0)
+ * nav: top bar, wordmark, six tabs, quick entry · signature: 未来 60 天到期时间线 · states: empty, full, error · ultraviolet: lavender
+ * axes: light/geometric-sans/cool · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, 紫色只留给主操作、当前选择和到期状态 */
+/* answered: 离线单文件，不加载 Outfit/Onest，中文用系统字体，数字用圆体 */
+/* waive: 第二种颜色（红、琥珀）只用于过期和临期状态，财务台账必须能一眼分出风险 */
+:root{
+ --color-surface:oklch(99% 0.006 300);
+ --color-danger:oklch(52% 0.19 27);--color-danger-soft:oklch(93% 0.04 27);--color-warn:oklch(50% 0.12 70);--color-warn-soft:oklch(93% 0.06 85);--color-ok:oklch(46% 0.11 160);
+ --color-scrim:oklch(18% 0.02 300 / .4);
+ --font-display:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",ui-sans-serif,system-ui,sans-serif;--font-body:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",ui-sans-serif,system-ui,sans-serif;--font-num:ui-rounded,"SF Pro Rounded","PingFang SC",system-ui,sans-serif;
+ --radius-ctl:999px;--shadow-pop:0 12px 40px oklch(18% 0.04 300 / .18);--ease:var(--ease-out);
+}
+body{font-size:15px;line-height:1.5}
+h1,h2,h3{letter-spacing:0;line-height:1.25;max-width:none}
+textarea{border-radius:16px!important}
+button,input,select,textarea{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--color-paper);border-bottom:1px solid var(--color-rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:650;font-size:16px;color:var(--color-accent-deep);margin-right:8px;white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:7px 12px;border-radius:var(--radius-pill);cursor:pointer;color:var(--color-ink-2);min-height:36px}
+nav button:hover{background:var(--color-paper-2)}nav button[aria-current=page]{background:var(--color-accent-soft);color:var(--color-accent-deep);font-weight:600}
+.quick{flex:1;min-width:280px;display:flex;gap:8px}
+.quick input{flex:1;min-width:0}
+main{max-width:1240px;margin:0 auto;padding:20px 24px 80px}
+h1{font-size:22px;font-weight:650;margin:4px 0 16px;overflow-wrap:break-word;min-width:0}
+h2{font-size:15px;font-weight:600;margin:24px 0 8px;color:var(--color-ink-2)}
+.muted{color:var(--color-muted)}.small{font-size:13px}.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+input,select,textarea{background:var(--color-surface);border:1.5px solid var(--color-rule-2);border-radius:var(--radius-ctl);padding:8px 14px;min-height:38px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--color-accent)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;transition:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
+.btn{border:1.5px solid var(--color-rule-2);background:var(--color-surface);padding:7px 14px;border-radius:var(--radius-pill);cursor:pointer;min-height:36px;white-space:nowrap;transition:background-color var(--dur-micro),transform var(--dur-micro)}
+.btn:hover{background:var(--color-paper-2)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.pri{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink);font-weight:600}.btn.pri:hover{background:var(--color-accent-deep)}
+.btn.danger{color:var(--color-danger);border-color:var(--color-danger)}.btn.danger.solid{background:var(--color-danger);color:var(--color-accent-ink)}
+.btn.sm{padding:4px 10px;min-height:30px;font-size:13px}
+.link{text-align:left;overflow-wrap:anywhere;border:0;background:none;color:var(--color-accent-deep);cursor:pointer;padding:2px 4px;border-radius:6px;text-decoration:underline;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--color-surface);border-radius:var(--radius-card);padding:14px 16px;box-shadow:var(--shadow-card);border:0;text-align:left;cursor:pointer;min-width:0}
+.stat:hover{background:var(--color-paper-2)}
+.stat b{display:block;font:500 28px/1.1 var(--font-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat span{font-size:13px;color:var(--color-muted)}
+.stat.hot b{color:var(--color-danger)}.stat.acc b{color:var(--color-accent-deep)}
+.panel{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--color-rule)}
+.row:first-child{border-top:0}
+.row .t{font-weight:600;overflow-wrap:anywhere}.row .d{overflow-wrap:anywhere;color:var(--color-ink-2)}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;padding:1px 9px;border-radius:var(--radius-pill);font-size:12.5px;background:var(--color-paper-2);color:var(--color-ink-2);white-space:nowrap}
+.tag.overdue,.tag.grace,.tag.today{background:var(--color-danger-soft);color:var(--color-danger)}.tag.week{background:var(--color-warn-soft);color:var(--color-warn)}
+.tag.month,.tag.two{background:var(--color-accent-soft);color:var(--color-accent-deep)}.tag.redeemed{color:var(--color-ok)}.tag.forfeit{background:var(--color-ink-2);color:var(--color-accent-ink)}
+.line{position:relative;margin:4px 0 8px;height:58px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden}
+.line .axis{position:absolute;left:16px;right:16px;top:30px;height:2px;background:var(--color-rule)}
+.line .tick{position:absolute;top:38px;font-size:11.5px;color:var(--color-muted);transform:translateX(-50%);white-space:nowrap}
+.line .dot{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid var(--color-surface);background:var(--color-accent);cursor:pointer;padding:0}
+.line .dot.hot{background:var(--color-danger)}.line .dot.week{background:var(--color-warn)}
+.line .dot.multi{width:22px;height:22px;margin-left:-11px;top:20px;color:var(--color-accent-ink);font:600 10px/1 var(--font-num)}
+.line .dot:hover{transform:scale(1.25);z-index:2}
+.split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.list .item{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--color-rule);background:none;padding:10px 14px;cursor:pointer}
+.list .item:first-child{border-top:0}.list .item:hover{background:var(--color-paper-2)}.list .item[aria-current=true]{background:var(--color-accent-soft);box-shadow:inset 3px 0 0 var(--color-accent)}
+.list .item b{display:block;overflow-wrap:anywhere}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{width:auto}.toolbar .grow{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--color-muted);text-align:left;padding:9px 12px;font-size:13px;background:var(--color-paper-2);white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid var(--color-rule);vertical-align:top;overflow-wrap:anywhere}
+td.r,th.r{text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--color-paper)}
+.tablewrap{overflow:auto;max-height:70vh}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.f label{display:block;font-size:13px;color:var(--color-muted);margin-bottom:4px}.f.full{grid-column:1/-1}
+.f .hint{font-size:12.5px;color:var(--color-muted);margin-top:3px}
+.err{color:var(--color-danger);font-size:13px;margin-top:6px}
+.pad{padding:14px 16px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px}.kv div span{display:block;font-size:12.5px;color:var(--color-muted)}.kv div b{font-weight:500;overflow-wrap:anywhere}
+.empty{padding:28px 16px;text-align:center;color:var(--color-muted)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--color-paper-2);border-radius:var(--radius-card);padding:10px;min-width:0}
+.col h3{font-size:14px;margin:2px 4px 8px;font-weight:600;display:flex;justify-content:space-between}
+.card{background:var(--color-surface);border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow-card);border:0;width:100%;text-align:left;cursor:pointer}
+.card:hover{box-shadow:0 0 0 1.5px var(--color-rule-2)}.card b{display:block;overflow-wrap:anywhere}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-shadow:var(--shadow-pop);background:var(--color-surface);color:var(--color-ink)}
+dialog::backdrop{background:var(--color-scrim)}
+dialog[open]{animation:pop var(--dur-short) var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.dh{padding:16px 20px 4px;font-weight:650;font-size:17px}.db{padding:10px 20px;overflow:auto;max-height:calc(100dvh - 180px)}.df{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--color-ink);color:var(--color-accent-ink);padding:10px 16px;border-radius:var(--radius-pill);z-index:99;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-pop)}
+.toast button{color:var(--color-accent-soft)}
+.note{background:var(--color-warn-soft);border-radius:12px;padding:10px 14px;font-size:13.5px}
+@media (max-width:960px){.split{grid-template-columns:minmax(0,1fr)}.stats,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}main{padding:14px 12px 80px}.top-in{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.btn,.line .dot{transition:none}}
+
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .t .link{display:inline;max-width:100%}
+.empty .btn{margin-left:8px}
+td.nw{white-space:nowrap}td.cn{min-width:96px;max-width:220px}
+.tablewrap table{min-width:860px}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.row .acts{justify-content:flex-start}}
+
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:12px}
+.mon{border:0;background:none;border-radius:10px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.mon:hover{background:var(--color-paper)}.mon.on{background:var(--color-accent-soft)}
+.mon .amt{font-size:12px;color:var(--color-accent-deep);height:16px;white-space:nowrap}
+.mon .bar{height:72px;width:60%;max-width:34px;display:flex;align-items:flex-end;border-bottom:2px solid var(--color-rule)}
+.mon .bar i{display:block;width:100%;background:var(--color-accent);border-radius:5px 5px 0 0}
+.mon b{font-weight:600;font-size:13px;white-space:nowrap}.mon .cnt{font-size:12px;color:var(--color-muted);white-space:nowrap}
+.legend{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--color-accent-soft);margin-left:10px}
+.lg.hot{background:var(--color-danger)}.lg.week{background:var(--color-warn)}.lg.plan{background:none;border:1.5px dashed var(--color-rule-2)}
+.cal{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden}
+.cal .wk,.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal .wk span{padding:7px 0;text-align:center;font-size:13px;color:var(--color-muted);background:var(--color-paper-2)}
+.day{border:0;border-top:1px solid var(--color-rule);border-left:1px solid var(--color-rule);background:none;min-height:96px;padding:5px 5px 6px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.day:nth-child(7n+1){border-left:0}.day.off{cursor:default}
+button.day:hover{background:var(--color-paper)}.day.on{background:var(--color-accent-soft)}
+.day .dn{font-size:13px;color:var(--color-ink-2);width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}
+.day.now .dn{background:var(--color-accent);color:var(--color-accent-ink);font-weight:600}
+.chip{display:block;max-width:100%;font-size:12px;line-height:1.5;padding:0 6px;border-radius:6px;background:var(--color-accent-soft);color:var(--color-accent-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.on .chip:not(.hot):not(.week):not(.plan){background:var(--color-surface)}
+.chip.hot{background:var(--color-danger);color:var(--color-accent-ink)}.chip.week{background:var(--color-warn);color:var(--color-accent-ink)}
+.day .chip.plan{background:none;border:1px dashed var(--color-rule-2);color:var(--color-ink-2)}
+.day .more{font-size:11.5px;color:var(--color-muted);padding-left:4px}
+@media (max-width:760px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mon .bar{height:44px}.day{min-height:64px;padding:3px}.chip{font-size:10.5px;padding:0 3px}.legend{margin-left:0;width:100%}.lg:first-child{margin-left:0}}
+
+.stat{padding:20px 22px}.stat b{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}.stat span{font-size:15px;color:var(--color-ink-2)}
+.line{height:76px}.line .axis{top:36px}.line .tick{top:48px;font-size:12.5px}.line .dot{top:25px;width:24px;height:24px;margin-left:-12px}.line .dot.multi{top:23px;width:28px;height:28px;margin-left:-14px;font-size:12px}
+.tip{position:fixed;z-index:120;max-width:320px;background:var(--color-ink);color:var(--color-accent-ink);padding:9px 13px;border-radius:12px;font-size:13.5px;line-height:1.55;white-space:pre-line;pointer-events:none;box-shadow:var(--shadow-pop);overflow-wrap:anywhere}
+.tip[hidden]{display:none}
+.day{min-height:118px}.chip{font-size:12.5px;line-height:1.6}
+.h2row{display:flex;align-items:center;gap:10px}.h2row .btn{margin-left:auto}
+.wkday{margin:14px 4px 6px;font-weight:600;font-size:14px;color:var(--color-accent-deep)}.wkday.hot{color:var(--color-danger)}
+@media (max-width:960px){.stat b{font-size:32px}}
+@media (max-width:760px){.day{min-height:70px}.chip{font-size:10.5px}}
+
+.home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}
+@media (max-width:960px){.home2{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 手机 ---------- */
+.bkwarn{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+@media (max-width:640px){
+html{-webkit-text-size-adjust:100%}
+.top{padding-top:env(safe-area-inset-top)}.brand{display:none}
+.quick{min-width:0;flex-basis:100%}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--color-paper);border-top:1px solid var(--color-rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:0}
+nav button{flex:1;min-width:0;padding:6px 0;min-height:48px;font-size:12px;border-radius:10px;white-space:nowrap}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(72px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+input,select,textarea{font-size:16px;min-height:44px}
+.btn{min-height:44px}.btn.sm{min-height:36px;padding:6px 12px}
+dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 24px - env(safe-area-inset-top))}
+#main table,#main tbody{display:block;width:100%}#main .tablewrap table{min-width:0}.tablewrap{max-height:none}#main td.r,#main td.nw{white-space:normal}#main td>*{min-width:0}#main thead{display:none}#main tbody tr{display:block;padding:10px 12px;border-top:1px solid var(--color-rule)}
+#main td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right;max-width:none;min-width:0;white-space:normal}
+#main td::before{content:attr(data-l);color:var(--color-muted);font-size:13px;flex:none;text-align:left}
+#main td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<span class="brand">典当客户跟进</span>
+<nav id="nav" aria-label="主导航"></nav>
+<form class="quick" id="quick"><input id="qi" aria-label="一句话加计划" placeholder="一句话加计划：张三 下周三 回电话问续当" autocomplete="off"><button class="btn pri">加计划</button></form>
+</div></header>
+<main id="main"></main>
+<script>/* 典当跟进 核心逻辑：金额一律以“分”整数存储，日期一律 YYYY-MM-DD 字符串 */
+var Core=(function(){
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseYmd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()==+m[2]-1?d:null}
+function diffDays(a,b){var x=parseYmd(a),y=parseYmd(b);return Math.round((Date.UTC(y.getFullYear(),y.getMonth(),y.getDate())-Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()))/864e5)}
+function addDays(s,n){var d=parseYmd(s);d.setDate(d.getDate()+n);return ymd(d)}
+function addMonths(s,n){var d=parseYmd(s),y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate();var last=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(day,last)))}
+function normDate(v){
+  if(v==null||v==='')return null;
+  if(v instanceof Date&&!isNaN(v))return ymd(v);
+  if(typeof v==='number'&&v>20000&&v<80000){var d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+  var s=String(v).trim().replace(/[年./]/g,'-').replace(/月/g,'-').replace(/[日号]/g,'').replace(/\s.*$/,'');
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);if(!m)return null;
+  var r=m[1]+'-'+pad(m[2])+'-'+pad(m[3]);return parseYmd(r)?r:null}
+function lastDate(v){var d=normDate(v);if(d)return d;var s=String(v==null?'':v).trim(),m=s.match(/\d{8}/g);if(m){var x=m[m.length-1];return normDate(x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6))}var p=s.split(/[~～至到—–]|\s+-\s+|-(?=\d{4}\D)/);return normDate(p[p.length-1])}
+function parseMoney(v){
+  if(v==null||v==='')return null;
+  if(typeof v==='number')return isFinite(v)&&v>=0?Math.round(v*100):null;
+  var s=String(v).trim().replace(/[,，\s¥￥]/g,'').replace(/元$/,'');var mul=1;
+  if(/万$/.test(s)){mul=10000;s=s.slice(0,-1)}
+  if(!/^\d+(\.\d+)?$/.test(s))return null;
+  var p=s.split('.'),fen=BigInt(p[0])*100n*BigInt(mul),frac=(p[1]||'');
+  if(frac){var scale=100*mul,digits=frac.length;var f=BigInt(frac)*BigInt(scale);var div=10n**BigInt(digits);var q=f/div,r=f%div;if(r*2n>=div)q+=1n;fen+=q}
+  if(fen>BigInt(Number.MAX_SAFE_INTEGER))return null;return Number(fen)}
+function fmtMoney(fen){if(fen==null)return '—';var neg=fen<0;fen=Math.abs(fen);var y=Math.floor(fen/100),c=fen%100;var s=String(y).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+s+(c?'.'+pad(c):'')+' 元'}
+function fmtWan(fen){if(fen==null)return '—';var w=fen/1e6;return (Math.round(w*100)/100).toLocaleString('zh-CN',{maximumFractionDigits:2})+' 万'}
+function yuanNum(fen){return fen==null?null:fen/100}
+var GRACE=5;
+function loanState(l,today){
+  if(l.status==='赎当')return {key:'redeemed',label:'已赎当',days:null};
+  if(l.status==='绝当')return {key:'forfeit',label:'绝当',days:null};
+  var d=diffDays(today,l.end);
+  if(d<0)return -d<=GRACE?{key:'grace',label:'过期第 '+(-d)+' 天',days:d}:{key:'overdue',label:'过期 '+(-d)+' 天',days:d};
+  if(d===0)return {key:'today',label:'今天到期',days:0};
+  if(d<=7)return {key:'week',label:d+' 天后到期',days:d};
+  if(d<=30)return {key:'month',label:d+' 天后到期',days:d};
+  if(d<=60)return {key:'two',label:d+' 天后到期',days:d};
+  return {key:'later',label:d+' 天后到期',days:d}}
+var COLS=['客户姓名','电话','当票号','房产地址','面积(㎡)','估价(元)','当金(元)','起始日','到期日','状态','抵押登记','备注'];
+var STATUSES=['在当','赎当','绝当'];
+function validateRows(rows){
+  var ok=[],errs=[];
+  rows.forEach(function(r,i){
+    var n=i+2,e=[];function g(k){var v=r[k];return v==null?'':typeof v==='string'?v.trim():v}
+    var name=String(g('客户姓名')),amt=parseMoney(g('当金(元)')),ap=g('估价(元)')===''?null:parseMoney(g('估价(元)')),st=normDate(g('起始日')),en=normDate(g('到期日')),status=String(g('状态')||'在当').replace(/^已/,'');
+    var area=g('面积(㎡)')===''?null:Number(String(g('面积(㎡)')).replace(/[㎡平米方\s]/g,''));
+    if(!name&&!COLS.some(function(k){return g(k)!==''}))return;
+    if(!name)e.push('缺客户姓名');
+    if(amt==null||amt<=0)e.push('当金不是有效金额：'+g('当金(元)'));
+    if(g('估价(元)')!==''&&ap==null)e.push('估价不是有效金额：'+g('估价(元)'));
+    if(!st)e.push('起始日看不懂：'+g('起始日'));
+    if(!en)e.push('到期日看不懂：'+g('到期日'));
+    if(st&&en&&en<st)e.push('到期日早于起始日');
+    if(area!=null&&!(area>0))e.push('面积不是数字：'+g('面积(㎡)'));
+    if(STATUSES.indexOf(status)<0)e.push('状态只能是 在当/赎当/绝当');
+    var mg=String(g('抵押登记')||'未办');if(mg==='是'||mg==='已办理')mg='已办';if(mg==='否'||mg==='未办理'||mg==='无')mg='未办';if(mg!=='已办'&&mg!=='未办')e.push('抵押登记只能是 已办/未办');
+    if(e.length)errs.push({row:n,msg:e.join('；')});
+    else ok.push({row:n,name:name,phone:String(g('电话')),ticket:String(g('当票号')),addr:String(g('房产地址')),area:area,appraisal:ap,amount:amt,start:st,end:en,status:status,mortgage:mg,note:String(g('备注'))});
+  });
+  return {ok:ok,errs:errs}}
+var WD='日一二三四五六';
+function parseWhen(text,today){
+  var t=parseYmd(today),dow=t.getDay(),m,res=null,raw='';
+  function set(d,r){if(!res){res=d;raw=r}}
+  if(m=/(\d{1,2})月(\d{1,2})[日号]?/.exec(text)){var y=t.getFullYear(),c=y+'-'+pad(m[1])+'-'+pad(m[2]);if(parseYmd(c)){if(c<today)c=(y+1)+'-'+pad(m[1])+'-'+pad(m[2]);set(c,m[0])}}
+  if(m=/(下下|下个?|这个?|本)?(?:周|星期|礼拜)([一二三四五六日天])/.exec(text)){var w='日一二三四五六天'.indexOf(m[2])%7,base=(w-dow+7)%7;if(m[1]&&m[1].indexOf('下')===0){base=(w===0?7:w)-(dow===0?7:dow)+7;if(m[1]==='下下')base+=7}set(addDays(today,base),m[0])}
+  if(m=/(\d+)天[后以]?后?/.exec(text))set(addDays(today,+m[1]),m[0]);
+  if(m=/大后天|后天|明天|今天/.exec(text))set(addDays(today,{今天:0,明天:1,后天:2,大后天:3}[m[0]]),m[0]);
+  if(m=/月底/.exec(text))set(ymd(new Date(t.getFullYear(),t.getMonth()+1,0)),m[0]);
+  if(m=/下个?月初/.exec(text))set(ymd(new Date(t.getFullYear(),t.getMonth()+1,1)),m[0]);
+  if(m=/(?:^|[^\d月])(\d{1,2})[号日]/.exec(text)){var dd=+m[1],c2=new Date(t.getFullYear(),t.getMonth(),dd);if(c2.getDate()===dd){if(ymd(c2)<today)c2=new Date(t.getFullYear(),t.getMonth()+1,dd);if(c2.getDate()===dd)set(ymd(c2),m[0].replace(/^[^\d]/,''))}}
+  return res?{date:res,raw:raw}:null}
+function parseQuick(text,customers,today){
+  text=String(text||'').trim();var best=null;
+  customers.forEach(function(c){if(c.name&&text.indexOf(c.name)>=0&&(!best||c.name.length>best.name.length))best=c});
+  var w=parseWhen(text,today);
+  var rest=text;if(best)rest=rest.replace(best.name,'');if(w&&w.raw&&rest.replace(w.raw,'').replace(/[\s:：,，。]/g,''))rest=rest.replace(w.raw,'');rest=rest.replace(/\s{2,}/g,' ').replace(/^[\s:：,，。]+|[\s,，。]+$/g,'');
+  return {custId:best?best.id:null,custName:best?best.name:null,due:w?w.date:addDays(today,1),dueGuessed:!w,text:rest}}
+return {pad:pad,ymd:ymd,parseYmd:parseYmd,diffDays:diffDays,addDays:addDays,addMonths:addMonths,normDate:normDate,lastDate:lastDate,parseMoney:parseMoney,fmtMoney:fmtMoney,fmtWan:fmtWan,yuanNum:yuanNum,loanState:loanState,GRACE:GRACE,COLS:COLS,STATUSES:STATUSES,validateRows:validateRows,parseWhen:parseWhen,parseQuick:parseQuick,WD:WD}})();
+if(typeof module!=='undefined')module.exports=Core;
+</script>
+<script>(function(){
+var C=Core,KEY='pawn_followup_v1',STAGES=['新线索','已沟通','评估中','待放款','已成交'];
+var qs=new URLSearchParams(location.search),TODAY=C.normDate(qs.get('today'))||C.ymd(new Date());
+var db,undoSnap=null,ui={tab:'today',cust:null,q:'',lf:'在当',lq:'',pf:'open'};
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function blank(){return {v:1,customers:[],loans:[],plans:[],opps:[],lastBackup:null}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');db=d&&d.v===1?d:blank()}catch(e){db=blank()}['customers','loans','plans','opps'].forEach(function(k){if(!Array.isArray(db[k]))db[k]=[]})}
+function save(keepUndo){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alertBox('保存失败','浏览器存储空间不足或被禁用，本次修改没有保存。请先导出备份。');return false}}
+function snap(){undoSnap=JSON.stringify(db)}
+function cust(id){return db.customers.find(function(c){return c.id===id})}
+function cname(id){var c=cust(id);return c?c.name:'（已删除客户）'}
+function clabel(c){var dup=db.customers.filter(function(x){return x.name===c.name}).length>1;return dup&&c.phone?c.name+' '+c.phone:c.name}
+function findCustByLabel(t){t=String(t||'').trim();if(!t)return null;return db.customers.find(function(c){return clabel(c)===t})||db.customers.find(function(c){return c.name===t})||null}
+function st(l){return C.loanState(l,TODAY)}
+function active(){return db.loans.filter(function(l){return l.status==='在当'})}
+function sum(a){return a.reduce(function(s,l){return s+l.amount},0)}
+function dueSoon(){return active().filter(function(l){var d=st(l).days;return d>=0&&d<=60}).sort(function(a,b){return a.end<b.end?-1:1})}
+function overdue(){return active().filter(function(l){return st(l).days<0}).sort(function(a,b){return a.end<b.end?-1:1})}
+function md(s){if(!s)return '—';var d=C.parseYmd(s);return s+' 周'+C.WD[d.getDay()]}
+function tag(l){var s=st(l);return '<span class="tag '+s.key+'">'+esc(s.label)+'</span>'}
+
+/* ---------- 弹窗 ---------- */
+function dlg(html){var d=document.createElement('dialog');d.innerHTML=html;document.body.appendChild(d);d.addEventListener('close',function(){d.remove()});d.showModal();return d}
+function alertBox(t,m){dlg('<div class="dh">'+esc(t)+'</div><div class="db">'+esc(m)+'</div><form method="dialog" class="df"><button class="btn pri">知道了</button></form>')}
+function confirmBox(t,m,okText,fn){var d=dlg('<div class="dh">'+esc(t)+'</div><div class="db">'+esc(m)+'</div><div class="df"><button class="btn" data-x>取消</button><button class="btn danger solid" data-ok>'+esc(okText)+'</button></div>');
+  $('[data-x]',d).onclick=function(){d.close()};$('[data-ok]',d).onclick=function(){d.close();fn()};$('[data-x]',d).focus()}
+function toast(msg,canUndo){var o=$('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML='<span>'+esc(msg)+'</span>'+(canUndo?'<button class="link" data-undo>撤销</button>':'');document.body.appendChild(t);
+  if(canUndo)$('[data-undo]',t).onclick=function(){if(undoSnap){db=JSON.parse(undoSnap);undoSnap=null;save();render()}t.remove()};setTimeout(function(){t.remove()},canUndo?8000:2600)}
+function field(f){var id='f_'+f.k,v=f.value==null?'':f.value,a=' id="'+id+'" name="'+f.k+'"'+(f.required?' required':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':''),h;
+  if(f.type==='select')h='<select'+a+'>'+f.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+  else if(f.type==='textarea')h='<textarea'+a+'>'+esc(v)+'</textarea>';
+  else h='<input'+a+' type="'+(f.type==='date'?'date':'text')+'"'+(f.type==='money'||f.type==='num'?' inputmode="decimal"':'')+(f.list?' list="'+f.list+'" autocomplete="off"':'')+' value="'+esc(v)+'">';
+  return '<div class="f'+(f.full?' full':'')+'"><label for="'+id+'">'+esc(f.label)+(f.required?' *':'')+'</label>'+h+(f.type==='money'?'<div class="hint num" data-money="'+f.k+'"></div>':'')+(f.extra||'')+'</div>'}
+function formModal(title,fields,onOk,opt){opt=opt||{};
+  var d=dlg('<form novalidate><div class="dh">'+esc(title)+'</div><div class="db"><div class="grid2">'+fields.map(field).join('')+'</div><div class="err" role="alert"></div></div><div class="df">'+(opt.del?'<button type="button" class="btn danger" data-del style="margin-right:auto">删除</button>':'')+'<button type="button" class="btn" data-x>取消</button><button class="btn pri">'+(opt.ok||'保存')+'</button></div></form>'
+    +'<datalist id="custlist">'+db.customers.map(function(c){return '<option value="'+esc(clabel(c))+'">'}).join('')+'</datalist>');
+  var fm=$('form',d);
+  function moneyHint(k){var el=fm.elements[k],h=$('[data-money="'+k+'"]',d),v=el.value.trim();if(!v){h.textContent='可写 50万 或 500000';return}var n=C.parseMoney(v);h.textContent=n==null?'看不懂这个金额':'= '+C.fmtMoney(n)+(n>=1e6?'（'+C.fmtWan(n)+'）':'')}
+  fields.forEach(function(f){if(f.type==='money'){fm.elements[f.k].addEventListener('input',function(){moneyHint(f.k)});moneyHint(f.k)}});
+  $('[data-x]',d).onclick=function(){d.close()};
+  if(opt.del)$('[data-del]',d).onclick=function(){d.close();opt.del()};
+  if(opt.init)opt.init(fm,d);
+  fm.addEventListener('submit',function(e){e.preventDefault();var o={},err='';
+    fields.forEach(function(f){var v=fm.elements[f.k].value.trim();o[f.k]=v;
+      if(err)return;
+      if(f.required&&!v)err='请填写'+f.label;
+      else if(f.type==='money'&&v){var n=C.parseMoney(v);if(n==null||(f.required&&n<=0))err=f.label+'不是有效金额';else o[f.k]=n}
+      else if(f.type==='money')o[f.k]=null;
+      else if(f.type==='num'){if(v){var x=Number(v);if(!(x>0))err=f.label+'要填数字';else o[f.k]=x}else o[f.k]=null}
+      else if(f.type==='date'&&v&&!C.parseYmd(v))err=f.label+'不是有效日期'});
+    if(!err)err=onOk(o)||'';
+    if(err){$('.err',d).textContent=err;return}
+    d.close();render()});
+  var first=fm.querySelector('input,select,textarea');if(first)first.focus();return d}
+
+/* ---------- 各种表单 ---------- */
+function getOrMakeCust(label,phone){var c=findCustByLabel(label);if(c){if(phone&&!c.phone)c.phone=phone;return c}c={id:uid(),name:label.trim(),phone:phone||'',note:'',created:TODAY};db.customers.push(c);return c}
+function custForm(c){var isNew=!c;c=c||{};
+  formModal(isNew?'新增客户':'编辑客户',[{k:'name',label:'姓名',required:true,value:c.name},{k:'phone',label:'电话',value:c.phone},{k:'source',label:'来源',value:c.source,ph:'朋友介绍、中介…'},{k:'note',label:'备注',type:'textarea',value:c.note,full:true}],function(o){
+    if(isNew&&db.customers.some(function(x){return x.name===o.name&&x.phone===o.phone}))return '已有同名同电话的客户';
+    snap();if(isNew){c={id:uid(),created:TODAY};db.customers.push(c)}c.name=o.name;c.phone=o.phone;c.source=o.source;c.note=o.note;ui.cust=c.id;if(!save())return '保存失败';toast(isNew?'已新增客户':'已保存')},
+    {del:isNew?null:function(){var n=db.loans.filter(function(l){return l.custId===c.id}).length;confirmBox('删除客户「'+c.name+'」？','会同时删除该客户的 '+n+' 笔当票和全部计划、商机。删除后 8 秒内可撤销。','删除',function(){snap();db.customers=db.customers.filter(function(x){return x!==c});['loans','plans','opps'].forEach(function(k){db[k]=db[k].filter(function(x){return x.custId!==c.id})});ui.cust=null;save();render();toast('已删除客户',true)})}})}
+function loanForm(l,custId){var isNew=!l;l=l||{start:TODAY,end:C.addMonths(TODAY,6),mortgage:'未办',status:'在当'};var c=cust(l.custId||custId);
+  var terms='<div class="acts" style="justify-content:flex-start;margin-top:6px" role="group" aria-label="当期">'+[1,3,6,12].map(function(m){return '<button type="button" class="btn sm" data-term="'+m+'">'+m+' 个月</button>'}).join('')+'</div>';
+  formModal(isNew?'新增当票':'编辑当票',[
+    {k:'cust',label:'客户姓名',required:true,value:c?clabel(c):'',list:'custlist',ph:'输入姓名，老客户会自动匹配'},{k:'phone',label:'电话',value:c?c.phone:''},
+    {k:'amount',label:'当金（元）',type:'money',required:true,value:l.amount!=null?String(l.amount/100):''},{k:'appraisal',label:'房产估价（元）',type:'money',value:l.appraisal!=null?String(l.appraisal/100):''},
+    {k:'start',label:'起始日',type:'date',required:true,value:l.start},{k:'end',label:'到期日',type:'date',required:true,value:l.end,extra:terms},
+    {k:'addr',label:'房产地址',value:l.addr,full:true},{k:'area',label:'面积（㎡）',type:'num',value:l.area},{k:'mortgage',label:'抵押登记',type:'select',options:['未办','已办'],value:l.mortgage||'未办'},
+    {k:'ticket',label:'当票号',value:l.ticket},{k:'status',label:'状态',type:'select',options:C.STATUSES,value:l.status},{k:'note',label:'备注',type:'textarea',value:l.note,full:true}],function(o){
+    if(o.end<o.start)return '到期日早于起始日';
+    if(o.ticket&&db.loans.some(function(x){return x!==l&&x.ticket===o.ticket}))return '当票号 '+o.ticket+' 已存在';
+    snap();var cu=getOrMakeCust(o.cust,o.phone);if(isNew){l={id:uid(),renewals:[]};db.loans.push(l)}
+    l.custId=cu.id;l.amount=o.amount;l.appraisal=o.appraisal;l.start=o.start;l.end=o.end;l.addr=o.addr;l.area=o.area;l.mortgage=o.mortgage;l.ticket=o.ticket;l.status=o.status;l.note=o.note;
+    if(!save())return '保存失败';toast(isNew?'已新增当票':'已保存')},
+    {init:function(fm,d){d.addEventListener('click',function(e){var b=e.target.closest('[data-term]');if(!b)return;var s=fm.elements.start.value;if(C.parseYmd(s))fm.elements.end.value=C.addMonths(s,+b.dataset.term)});
+      fm.elements.cust.addEventListener('change',function(){var x=findCustByLabel(this.value);if(x&&x.phone)fm.elements.phone.value=x.phone})},
+     del:isNew?null:function(){confirmBox('删除这笔当票？',cname(l.custId)+'，当金 '+C.fmtMoney(l.amount)+'。删除后 8 秒内可撤销。','删除',function(){snap();db.loans=db.loans.filter(function(x){return x!==l});save();render();toast('已删除当票',true)})}})}
+function renewForm(l){var terms='<div class="acts" style="justify-content:flex-start;margin-top:6px">'+[1,3,6,12].map(function(m){return '<button type="button" class="btn sm" data-term="'+m+'">续 '+m+' 个月</button>'}).join('')+'</div>';
+  formModal('续当：'+cname(l.custId),[{k:'end',label:'新到期日（原 '+l.end+'）',type:'date',required:true,value:C.addMonths(l.end,6),extra:terms,full:true},{k:'amount',label:'续当后当金（客户归还了部分本金就改小）',type:'money',required:true,value:l.amount/100,full:true}],function(o){
+    if(o.end<=l.end)return '新到期日要晚于原到期日';if(o.amount>l.amount)return '续当后当金不能比原来的 '+C.fmtMoney(l.amount)+' 多';snap();(l.renewals=l.renewals||[]).push({from:l.end,to:o.end,on:TODAY,paid:l.amount-o.amount});l.amount=o.amount;l.end=o.end;if(!save())return '保存失败';toast('已续当到 '+o.end,true)},
+    {ok:'确认续当',init:function(fm,d){d.addEventListener('click',function(e){var b=e.target.closest('[data-term]');if(b)fm.elements.end.value=C.addMonths(l.end,+b.dataset.term)})}})}
+function closeLoan(l,status){confirmBox('标记为'+status+'？',cname(l.custId)+'，当金 '+C.fmtMoney(l.amount)+'，到期日 '+l.end+'。','标记'+status,function(){snap();l.status=status;l.closedOn=TODAY;save();render();toast('已标记'+status,true)})}
+function planForm(p,pre){var isNew=!p;p=p||pre||{due:C.addDays(TODAY,1)};var c=cust(p.custId);
+  formModal(isNew?'新增计划':'编辑计划',[{k:'cust',label:'客户',value:c?clabel(c):(p.custName||''),list:'custlist',ph:'可不填'},{k:'due',label:'哪天做',type:'date',required:true,value:p.due},{k:'text',label:'做什么',type:'textarea',required:true,value:p.text,full:true}],function(o){
+    var cu=null;if(o.cust){cu=findCustByLabel(o.cust);if(!cu)return '没有叫「'+o.cust+'」的客户，请先新增客户或清空此栏'}
+    snap();if(isNew||!p.id){p={id:uid(),done:false};db.plans.push(p)}p.custId=cu?cu.id:null;p.due=o.due;p.text=o.text;if(!save())return '保存失败';toast('已保存计划')},
+    {del:p.id?function(){snap();db.plans=db.plans.filter(function(x){return x!==p});save();render();toast('已删除计划',true)}:null})}
+function oppForm(o0){var isNew=!o0;o0=o0||{stage:STAGES[0]};var c=cust(o0.custId);
+  formModal(isNew?'新增商机':'编辑商机',[{k:'cust',label:'客户姓名',required:true,value:c?clabel(c):'',list:'custlist'},{k:'phone',label:'电话',value:c?c.phone:''},{k:'amount',label:'意向金额（元）',type:'money',value:o0.amount!=null?String(o0.amount/100):''},{k:'stage',label:'阶段',type:'select',options:STAGES,value:o0.stage},{k:'next',label:'下次跟进日',type:'date',value:o0.next},{k:'need',label:'房产 / 需求',value:o0.need},{k:'note',label:'备注',type:'textarea',value:o0.note,full:true}],function(o){
+    snap();var cu=getOrMakeCust(o.cust,o.phone);if(isNew){o0={id:uid(),created:TODAY};db.opps.push(o0)}o0.custId=cu.id;o0.amount=o.amount;o0.stage=o.stage;o0.next=o.next;o0.need=o.need;o0.note=o.note;if(!save())return '保存失败';toast('已保存商机')},
+    {del:isNew?null:function(){snap();db.opps=db.opps.filter(function(x){return x!==o0});save();render();toast('已删除商机',true)}})}
+
+/* ---------- 页面 ---------- */
+function loanRow(l){var s=st(l),on=l.status==='在当';
+  return '<div class="row"><div><div class="t"><button class="link" data-act="cust" data-id="'+l.custId+'">'+esc(cname(l.custId))+'</button> <span class="num">'+C.fmtMoney(l.amount)+'</span> '+tag(l)+(l.mortgage==='已办'?'':' <span class="tag week">抵押未办</span>')+'</div><div class="d small clamp"'+(l.addr?' title="'+esc(l.addr)+'"':'')+'>'+esc(l.start)+' → '+esc(md(l.end))+(l.addr?' · '+esc(l.addr):'')+(l.renewals&&l.renewals.length?' · 已续 '+l.renewals.length+' 次'+(function(p){return p?'，已还本金 '+C.fmtWan(p):''})(l.renewals.reduce(function(s,r){return s+(r.paid||0)},0)):'')+(l.appraisal?' · 折当率 <span class="num'+(l.amount/l.appraisal>0.7?' err':'')+'">'+Math.round(l.amount/l.appraisal*100)+'%</span>':'')+'</div></div><div class="acts">'
+    +(on?'<button class="btn sm" data-act="renew" data-id="'+l.id+'">续当</button><button class="btn sm" data-act="redeem" data-id="'+l.id+'">赎当</button>'+(s.days<0?'<button class="btn sm" data-act="forfeit" data-id="'+l.id+'">绝当</button>':'')+'<button class="btn sm" data-act="planfor" data-id="'+l.custId+'">＋计划</button>':'')
+    +'<button class="btn sm" data-act="editloan" data-id="'+l.id+'">编辑</button></div></div>'}
+function planRow(p){var late=!p.done&&p.due<TODAY;
+  return '<div class="row"><div><div class="t">'+(p.custId?'<button class="link" data-act="cust" data-id="'+p.custId+'">'+esc(cname(p.custId))+'</button> ':'')+'<span class="tag '+(late?'overdue':p.due===TODAY&&!p.done?'two':'')+'">'+esc(p.done?'已完成 '+(p.doneOn||''):late?'拖了 '+C.diffDays(p.due,TODAY)+' 天':md(p.due))+'</span></div><div class="d">'+esc(p.text)+'</div></div><div class="acts">'
+    +(p.done?'<button class="btn sm" data-act="undone" data-id="'+p.id+'">恢复</button>':'<button class="btn sm pri" data-act="done" data-id="'+p.id+'">完成</button>')+'<button class="btn sm" data-act="editplan" data-id="'+p.id+'">编辑</button></div></div>'}
+function demoData(){var d=blank(),T=TODAY,A=C.addDays,n=0;
+  function cu(name,src){var c={id:'d'+(++n),name:name,phone:'1380000'+String(1000+n),source:src,note:'',created:T};d.customers.push(c);return c.id}
+  function ln(c,wan,s,e,addr,area,apr,mg,st,note){d.loans.push({id:'d'+(++n),custId:c,amount:wan*1000000,appraisal:apr?apr*1000000:null,start:A(T,s),end:A(T,e),addr:addr,area:area,mortgage:mg,ticket:'DP'+T.slice(0,4)+String(100+d.loans.length+1),status:st||'在当',note:note||'',renewals:[]})}
+  function pl(c,due,t,done){d.plans.push({id:'d'+(++n),custId:c,due:A(T,due),text:t,done:!!done})}
+  function op(c,wan,stage,next,need){d.opps.push({id:'d'+(++n),custId:c,amount:wan*1000000,stage:stage,next:next==null?'':A(T,next),need:need,note:'',created:T})}
+  var a=cu('张女士（演示）','老客户介绍'),b=cu('李先生（演示）','朋友介绍'),c=cu('王老板（演示）','门店上门'),e=cu('陈姐（演示）','老客户'),f=cu('赵先生（演示）','中介'),g=cu('刘总（演示）','朋友介绍'),h=cu('周女士（演示）','抖音咨询'),i=cu('孙先生（演示）','中介');
+  ln(a,50,-178,3,'示例市东区幸福小区 3-2-801',98.5,120,'已办');ln(a,20,-30,335,'示例市东区幸福小区 3-2-802',62,75,'未办');
+  ln(b,120,-90,0,'示例市南区滨江花园 12-1-1502',143,260,'已办');ln(c,80,-186,-3,'示例市西区商贸城 A 座 506',88,170,'已办',null,'说月底前来续');
+  ln(e,35,-70,21,'示例市北区阳光里 7-3-402',76,90,'未办');ln(f,200,-45,46,'示例市高新区云锦府 5-1-2301',168,430,'已办');
+  ln(g,65,-150,32,'示例市南区学府苑 9-2-1101',105,150,'已办');ln(e,15,-200,-20,'示例市北区阳光里 7-3-403',45,40,'已办','赎当');ln(c,40,-320,-140,'示例市西区老街 18 号商铺',52,95,'已办','绝当');
+  pl(b,0,'今天到期，上午打电话确认续当还是赎当');pl(c,0,'过期第 3 天，催办续当手续');pl(a,2,'提前提醒到期，问是否续 6 个月');pl(e,5,'催办抵押登记');pl(a,7,'第二笔抵押登记材料补齐');pl(f,-1,'回访，问资金周转情况');pl(g,-5,'送中秋礼',true);
+  op(h,150,'新线索',1,'名下一套住宅，想周转半年');op(i,90,'已沟通',3,'商铺一间，等看房');op(g,100,'评估中',-1,'想加当第二套房');op(f,60,'待放款',2,'手续齐，等抵押登记');
+  return d}
+function panel(rows,empty){return '<div class="panel">'+(rows.length?rows.join(''):'<div class="empty">'+empty+'</div>')+'</div>'}
+function pToday(){var a=active(),od=overdue(),ds=dueSoon(),h='';
+  var plans=db.plans.filter(function(p){return !p.done&&p.due<=TODAY}).sort(function(x,y){return x.due<y.due?-1:1});
+  if(db.demo)h+='<div class="note" style="margin-bottom:12px;display:flex;align-items:center;gap:12px"><span style="flex:1">现在看到的是演示数据（假名假地址）。正式使用前先清空。</span><button class="btn sm" data-act="wipe">清空演示数据</button></div>';
+  h+='<div class="toolbar"><h1 style="margin:0;flex:1">'+md(TODAY)+'</h1><button class="btn" data-act="newbank">＋银行到期</button><button class="btn pri" data-act="newloan">＋当票</button><button class="btn" data-act="newcust">＋客户</button></div><div class="stats">'
+   +'<button class="stat" data-act="goloans" data-f="在当"><b>'+a.length+'</b><span>在当笔数</span></button>'
+   +'<button class="stat acc" data-act="goloans" data-f="在当"><b>'+C.fmtWan(sum(a))+'</b><span>在当总额</span></button>'
+   +'<button class="stat" data-act="goloans" data-f="60天内到期"><b>'+ds.length+'</b><span>60 天内到期 · '+C.fmtWan(sum(ds))+'</span></button>'
+   +'<button class="stat'+(od.length?' hot':'')+'" data-act="goloans" data-f="已过期"><b>'+od.length+'</b><span>已过期 · '+C.fmtWan(sum(od))+'</span></button></div>';
+  h+='<h2>未来 60 天到期</h2><div class="line" role="img" aria-label="未来 60 天到期 '+ds.length+' 笔"><div class="axis"></div>'
+   +[0,15,30,45,60].map(function(d){return '<span class="tick" style="left:calc(16px + (100% - 32px) * '+(d/60)+')">'+(d?C.addDays(TODAY,d).slice(5):'今天')+'</span>'}).join('')
+   +(function(){var g={},ks=[];ds.forEach(function(l){if(!g[l.end]){g[l.end]=[];ks.push(l.end)}g[l.end].push(l)});return ks.map(function(k){var a=g[k],dd=C.diffDays(TODAY,k),one=a.length===1,lab=one?cname(a[0].custId)+' '+C.fmtMoney(a[0].amount)+' '+k:k+' 到期 '+a.length+' 笔 · '+C.fmtMoney(sum(a)),tip=md(k)+' 到期（'+(dd?dd+' 天后':'今天')+'）\n'+a.map(function(l){return cname(l.custId)+'　'+C.fmtMoney(l.amount)+(l.mortgage==='已办'?'':'　抵押未办')+(l.addr?'\n'+l.addr:'')}).join('\n')+'\n点击查看';
+     return '<button class="dot'+(dd===0?' hot':dd<=7?' week':'')+(one?'':' multi')+'" style="left:calc(16px + (100% - 32px) * '+(dd/60)+')" '+(one?'data-act="cust" data-id="'+a[0].custId+'"':'data-act="goloans" data-f="60天内到期"')+' data-tip="'+esc(tip)+'" aria-label="'+esc(lab)+'">'+(one?'':a.length>99?'99+':a.length)+'</button>'}).join('')})()+'</div>';
+  var wk=db.plans.filter(function(p){return !p.done&&p.due<=C.addDays(TODAY,6)}).sort(function(x,y){return x.due<y.due?-1:1}),late=wk.filter(function(p){return p.due<TODAY}),nm=a.filter(function(l){return l.mortgage!=='已办'});
+  h+='<div class="home2"><div>';
+  h+='<h2>已过期，待处理</h2>'+panel(od.map(loanRow),'没有过期的当票');
+  if(nm.length)h+='<h2>已放款，抵押未办 · '+nm.length+' 笔 · '+C.fmtWan(sum(nm))+'</h2>'+panel(nm.map(loanRow));
+  h+='</div><div>';
+  h+='<h2 class="h2row">本周计划<span class="muted small">'+TODAY.slice(5)+' 至 '+C.addDays(TODAY,6).slice(5)+'</span><button class="btn sm pri" data-act="newplan">＋计划</button></h2>';
+  if(!wk.length)h+=panel([],'这 7 天没有计划');
+  if(late.length)h+='<div class="wkday hot">已拖延 · '+late.length+' 条</div>'+panel(late.map(planRow));
+  for(var wi=0;wi<7;wi++){var wd=C.addDays(TODAY,wi),wp=wk.filter(function(p){return p.due===wd});if(wp.length)h+='<div class="wkday">'+(wi===0?'今天 · ':wi===1?'明天 · ':'')+wd.slice(5)+' 周'+C.WD[C.parseYmd(wd).getDay()]+' 之前 · '+wp.length+' 条</div>'+panel(wp.map(planRow))}
+  h+='</div></div>';
+  h+=calBlock();
+  h+='<h2>近两个月到期</h2>'+panel(ds.map(loanRow),db.loans.length?'未来 60 天没有到期的当票':'还没有当票 <button class="btn pri sm" data-act="newloan">＋当票</button>');
+  return h}
+function custDetail(c){var ls=db.loans.filter(function(l){return l.custId===c.id}).sort(function(a,b){return a.end<b.end?1:-1}),ps=db.plans.filter(function(p){return p.custId===c.id}).sort(function(a,b){return a.done-b.done||(a.due<b.due?-1:1)}),os=db.opps.filter(function(o){return o.custId===c.id}),on=ls.filter(function(l){return l.status==='在当'});
+  return '<div class="toolbar"><h1 style="margin:0;flex:1">'+esc(c.name)+'</h1><button class="btn pri" data-act="newloan" data-id="'+c.id+'">＋当票</button><button class="btn" data-act="planfor" data-id="'+c.id+'">＋计划</button><button class="btn" data-act="editcust" data-id="'+c.id+'">编辑</button></div>'
+   +'<div class="panel pad"><div class="kv"><div><span>电话</span><b class="num">'+esc(c.phone||'—')+'</b></div><div><span>来源</span><b>'+esc(c.source||'—')+'</b></div><div><span>在当</span><b class="num">'+on.length+' 笔 · '+C.fmtMoney(sum(on))+'</b></div><div><span>累计当票</span><b class="num">'+ls.length+' 笔</b></div></div>'+(c.note?'<p class="small muted" style="margin-top:10px;overflow-wrap:anywhere">'+esc(c.note)+'</p>':'')+'</div>'
+   +'<h2>当票</h2>'+panel(ls.map(loanRow),'还没有当票')+'<h2>计划</h2>'+panel(ps.map(planRow),'还没有计划')
+   +(os.length?'<h2>商机</h2>'+panel(os.map(function(o){return '<div class="row"><div><div class="t"><span class="tag two">'+esc(o.stage)+'</span> <span class="num">'+C.fmtMoney(o.amount)+'</span></div><div class="d small">'+esc(o.need||'')+'</div></div><div class="acts"><button class="btn sm" data-act="editopp" data-id="'+o.id+'">编辑</button></div></div>'})):'')}
+function pCustomers(){var q=ui.q.trim(),list=db.customers.filter(function(c){return !q||(c.name+c.phone+(c.note||'')).indexOf(q)>=0}).sort(function(a,b){return a.name.localeCompare(b.name,'zh')});
+  var cur=cust(ui.cust)||list[0];
+  return '<div class="split"><div><div class="toolbar"><input class="grow" type="search" id="cq" placeholder="搜姓名、电话" aria-label="搜索客户" value="'+esc(ui.q)+'"><button class="btn pri" data-act="newcust">＋客户</button></div><div class="panel list">'
+   +(list.length?list.map(function(c){var on=db.loans.filter(function(l){return l.custId===c.id&&l.status==='在当'});return '<button class="item" data-act="cust" data-id="'+c.id+'" aria-current="'+(cur&&c.id===cur.id)+'"><b>'+esc(c.name)+'</b><span class="small muted num">'+(on.length?on.length+' 笔在当 · '+C.fmtWan(sum(on)):'无在当')+'</span></button>'}).join(''):'<div class="empty">'+(q?'没有匹配的客户':'还没有客户')+'</div>')
+   +'</div></div><div>'+(cur?custDetail(cur):'<div class="panel empty">点「＋客户」新增第一位客户，或到「数据」页用 Excel 批量导入</div>')+'</div></div>'}
+var LF=['在当','60天内到期','已过期','抵押未办','赎当','绝当','全部'];
+function loanFilter(){var q=ui.lq.trim();return db.loans.filter(function(l){var s=st(l),f=ui.lf;
+    if(f==='在当'&&l.status!=='在当')return false;if(f==='60天内到期'&&!(l.status==='在当'&&s.days>=0&&s.days<=60))return false;if(f==='已过期'&&!(l.status==='在当'&&s.days<0))return false;
+    if(f==='抵押未办'&&!(l.status==='在当'&&l.mortgage!=='已办'))return false;if((f==='赎当'||f==='绝当')&&l.status!==f)return false;
+    return !q||(cname(l.custId)+(l.ticket||'')+(l.addr||'')+(l.note||'')).indexOf(q)>=0}).sort(function(a,b){return a.end<b.end?-1:a.end>b.end?1:0})}
+function pLoans(){var ls=loanFilter();
+  return '<div class="toolbar"><select id="lf" aria-label="筛选">'+LF.map(function(f){return '<option'+(f===ui.lf?' selected':'')+'>'+f+'</option>'}).join('')+'</select><input class="grow" id="lq" type="search" placeholder="搜客户、当票号、地址" aria-label="搜索当票" value="'+esc(ui.lq)+'"><span class="muted small num">'+ls.length+' 笔 · '+C.fmtMoney(sum(ls))+'</span><button class="btn pri" data-act="newloan">＋当票</button></div>'
+   +'<div class="panel"><div class="tablewrap"><table><thead><tr><th>客户</th><th class="r">当金</th><th>起始日</th><th>到期日</th><th>状态</th><th>抵押登记</th><th>房产</th><th class="r">估价</th><th></th></tr></thead><tbody>'
+   +(ls.length?ls.map(function(l){return '<tr><td class="cn"><button class="link clamp" data-act="cust" data-id="'+l.custId+'" title="'+esc(cname(l.custId))+'">'+esc(cname(l.custId))+'</button>'+(l.ticket?'<div class="small muted">'+esc(l.ticket)+'</div>':'')+'</td><td class="r num">'+C.fmtMoney(l.amount)+'</td><td class="num nw">'+esc(l.start)+'</td><td class="num nw">'+esc(l.end)+'</td><td>'+tag(l)+'</td><td>'+(l.mortgage==='已办'?'已办':'<span class="tag week">未办</span>')+'</td><td><span class="clamp"'+(l.addr?' title="'+esc(l.addr)+'"':'')+'>'+esc(l.addr||'')+'</span>'+(l.area?' <span class="muted small">'+l.area+'㎡</span>':'')+'</td><td class="r num">'+C.fmtMoney(l.appraisal)+(l.appraisal?'<div class="small muted">折当率 '+Math.round(l.amount/l.appraisal*100)+'%</div>':'')+'</td><td class="r nw">'+(l.status==='在当'?'<button class="btn sm" data-act="renew" data-id="'+l.id+'">续当</button> <button class="btn sm" data-act="redeem" data-id="'+l.id+'">赎当</button> ':'')+'<button class="btn sm" data-act="editloan" data-id="'+l.id+'">编辑</button></td></tr>'}).join(''):'<tr><td colspan="9" class="empty">'+(db.loans.length?'这个筛选下没有当票':'还没有当票，点「＋当票」录入')+'</td></tr>')
+   +'</tbody></table></div></div>'}
+function pPlans(){var open=db.plans.filter(function(p){return !p.done}).sort(function(a,b){return a.due<b.due?-1:1}),done=db.plans.filter(function(p){return p.done}).sort(function(a,b){return (a.doneOn||'')<(b.doneOn||'')?1:-1});
+  var late=open.filter(function(p){return p.due<TODAY}),td=open.filter(function(p){return p.due===TODAY}),wk=open.filter(function(p){return p.due>TODAY&&C.diffDays(TODAY,p.due)<=7}),lt=open.filter(function(p){return C.diffDays(TODAY,p.due)>7});
+  var h='<div class="toolbar"><h1 style="margin:0;flex:1">计划</h1><button class="btn pri" data-act="newplan">＋计划</button></div>';
+  if(!db.plans.length)return h+'<div class="panel empty">还没有计划。在顶部输入框写「张三 下周三 回电话问续当」就能加</div>';
+  [['拖着没做',late],['今天',td],['7 天内',wk],['之后',lt],['已完成',done.slice(0,50)]].forEach(function(g){if(g[1].length)h+='<h2>'+g[0]+' · '+g[1].length+'</h2>'+panel(g[1].map(planRow))});return h}
+function pOpps(){return '<div class="toolbar"><h1 style="margin:0;flex:1">商机</h1><span class="muted small num">'+db.opps.length+' 条 · 意向 '+C.fmtWan(db.opps.filter(function(o){return o.stage!=='已成交'}).reduce(function(s,o){return s+(o.amount||0)},0))+'</span><button class="btn pri" data-act="newopp">＋商机</button></div><div class="board">'
+   +STAGES.map(function(sg,i){var os=db.opps.filter(function(o){return o.stage===sg});return '<section class="col" aria-label="'+sg+'"><h3><span>'+sg+'</span><span class="muted num">'+os.length+'</span></h3>'+(os.length?os.map(function(o){return '<div class="card" role="group"><button class="link" style="padding:0;text-decoration:none;font-weight:600" data-act="editopp" data-id="'+o.id+'">'+esc(cname(o.custId))+'</button><div class="num">'+C.fmtMoney(o.amount)+'</div>'+(o.need?'<div class="small muted" style="overflow-wrap:anywhere">'+esc(o.need)+'</div>':'')+(o.next?'<div class="small"><span class="tag '+(o.next<TODAY&&sg!=='已成交'?'overdue':'')+'">跟进 '+esc(o.next)+'</span></div>':'')+'<div class="acts" style="margin-top:6px">'+(i>0?'<button class="btn sm" data-act="oppprev" data-id="'+o.id+'" aria-label="退回'+STAGES[i-1]+'" data-tip="退回「'+STAGES[i-1]+'」">←</button>':'')+(i<STAGES.length-1?'<button class="btn sm" data-act="oppnext" data-id="'+o.id+'">→ '+STAGES[i+1]+'</button>':'')+'</div>'+'</div>'}).join(''):'<div class="empty small">空</div>')+'</section>'}).join('')+'</div>'}
+function pData(){var bk=db.lastBackup?C.diffDays(db.lastBackup,TODAY):null;
+  return '<h1>数据</h1>'+(db.loans.length&&(bk==null||bk>7)?'<p class="note" style="margin-bottom:12px">'+(bk==null?'还没有备份过。':'距上次备份 '+bk+' 天。')+'数据只存在这台设备的这个浏览器里，清浏览器数据会丢，请点「备份」。</p>':'')
+   +'<div class="panel"><div class="row"><div><div class="t">导出 Excel 报表</div><div class="d small">当票台账、近 60 天到期、客户、计划、商机、银行到期，共 6 张表</div></div><div class="acts"><button class="btn pri" data-act="xlsx">导出 Excel</button></div></div>'
+   +'<div class="row"><div><div class="t">批量导入当票</div><div class="d small">按模板填好再选文件，先预览、有错不导入</div></div><div class="acts"><button class="btn" data-act="tpl">下载模板</button><button class="btn pri" data-act="imp">选择 Excel 文件</button></div></div>'
+   +'<div class="row"><div><div class="t">备份 / 恢复</div><div class="d small">'+(db.lastBackup?'上次备份 '+db.lastBackup:'备份文件请存到 U 盘或自己的网盘')+'</div></div><div class="acts"><button class="btn" data-act="restore">从备份恢复</button><button class="btn pri" data-act="backup">备份</button></div></div>'
+   +(db.customers.length+db.loans.length+db.plans.length+db.opps.length?'':'<div class="row"><div><div class="t">演示数据</div><div class="d small">假名假地址，看完到下面点「清空」</div></div><div class="acts"><button class="btn" data-act="demo">载入演示数据</button></div></div>')
+   +'<div class="row"><div><div class="t">清空全部数据</div><div class="d small">'+db.customers.length+' 位客户、'+db.loans.length+' 笔当票、'+db.plans.length+' 条计划、'+db.opps.length+' 条商机</div></div><div class="acts"><button class="btn danger" data-act="wipe">清空</button></div></div></div>'
+   +'<input type="file" id="fimp" accept=".xlsx,.xls,.csv" hidden><input type="file" id="frest" accept=".json" hidden>'}
+function calBlock(){var ym=ui.cm||TODAY.slice(0,7),first=ym+'-01',n=C.diffDays(first,C.addMonths(first,1)),lead=(C.parseYmd(first).getDay()+6)%7,a=active(),h='';
+  var open=db.plans.filter(function(p){return !p.done});
+  var ms=[],m0=TODAY.slice(0,7)+'-01',i;for(i=0;i<12;i++)ms.push(C.addMonths(m0,i).slice(0,7));
+  var agg=ms.map(function(k){var x=a.filter(function(l){return l.end.slice(0,7)===k});return {k:k,n:x.length,amt:sum(x)}}),mx=Math.max.apply(null,agg.map(function(x){return x.amt}).concat([1]));
+  h+='<h2>未来 12 个月到期</h2><div class="months">'+agg.map(function(x){var lab=x.k+' 到期 '+x.n+' 笔 · '+C.fmtMoney(x.amt);
+    return '<button class="mon'+(x.k===ym?' on':'')+'" data-act="calmon" data-id="'+x.k+'" title="'+lab+'" aria-label="'+lab+'"><span class="amt num">'+(x.n?C.fmtWan(x.amt):'')+'</span><span class="bar"><i style="height:'+(x.n?Math.max(6,Math.round(x.amt/mx*100)):0)+'%"></i></span><b>'+(+x.k.slice(5))+' 月</b><span class="cnt">'+(x.n?x.n+' 笔':'—')+'</span></button>'}).join('')+'</div>';
+  var sel=ui.cd&&ui.cd.slice(0,7)===ym?ui.cd:null;
+  h+='<div class="toolbar" style="margin-top:20px"><button class="btn sm" data-act="calmon" data-id="'+C.addMonths(first,-1).slice(0,7)+'" aria-label="上个月">‹</button><b class="num" style="min-width:92px;text-align:center">'+ym.slice(0,4)+' 年 '+(+ym.slice(5))+' 月</b><button class="btn sm" data-act="calmon" data-id="'+C.addMonths(first,1).slice(0,7)+'" aria-label="下个月">›</button><button class="btn sm" data-act="calmon" data-id="'+TODAY.slice(0,7)+'">回到本月</button><span class="legend small muted"><i class="lg hot"></i>已到期<i class="lg week"></i>7 天内<i class="lg"></i>到期<i class="lg plan"></i>计划</span></div>';
+  h+='<div class="cal"><div class="wk">'+['一','二','三','四','五','六','日'].map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><div class="days">';
+  for(i=0;i<lead;i++)h+='<span class="day off"></span>';
+  for(i=0;i<n;i++){var d=C.addDays(first,i),ls=a.filter(function(l){return l.end===d}),ps=open.filter(function(p){return p.due===d}),dd=C.diffDays(TODAY,d);
+    var chips=ls.map(function(l){return '<span class="chip'+(dd<=0?' hot':dd<=7?' week':'')+'">'+esc(cname(l.custId))+' '+C.fmtWan(l.amount)+' 到期</span>'}).concat(ps.map(function(p){return '<span class="chip plan">'+esc((p.custId?cname(p.custId)+' ':'')+p.text)+'</span>'}));
+    var tip=ls.map(function(l){return '到期：'+cname(l.custId)+' '+C.fmtMoney(l.amount)}).concat(ps.map(function(p){return '计划：'+(p.custId?cname(p.custId)+' ':'')+p.text})).join('\n');
+    var lab=d+(ls.length?' 到期 '+ls.length+' 笔':'')+(ps.length?' 计划 '+ps.length+' 条':'');
+    h+='<button class="day'+(d===TODAY?' now':'')+(d===sel?' on':'')+'" data-act="calday" data-id="'+d+'" aria-label="'+lab+'"'+(tip?' data-tip="'+esc(tip)+'"':'')+''+(d===sel?' aria-pressed="true"':'')+'><span class="dn num">'+(i+1)+'</span>'+chips.slice(0,4).join('')+(chips.length>4?'<span class="more">+'+(chips.length-4)+'</span>':'')+'</button>'}
+  for(i=(lead+n)%7;i>0&&i<7;i++)h+='<span class="day off"></span>';
+  h+='</div></div>';
+  if(sel){var sl=db.loans.filter(function(l){return l.end===sel}),sp=db.plans.filter(function(p){return p.due===sel});
+    h+='<h2>'+md(sel)+'</h2>'+panel(sl.map(loanRow).concat(sp.map(planRow)),'这天没有到期的当票和计划')}
+  return h}
+var TABS=[['today','今天',pToday],['customers','客户',pCustomers],['loans','当票',pLoans],['plans','计划',pPlans],['opps','商机',pOpps],['data','数据',pData]];
+function render(){if(!db.banks)db.banks=[];var t=TABS.find(function(x){return x[0]===ui.tab})||TABS[0];
+  $('#nav').innerHTML=TABS.map(function(x){return '<button data-tab="'+x[0]+'"'+(x[0]===t[0]?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
+  var act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
+  $('#main').innerHTML=t[2]();
+  var bk=db.lastBackup?C.diffDays(db.lastBackup,TODAY):null;
+  if(t[0]==='today'&&!db.demo&&db.loans.length+db.banks.length+db.plans.length&&(bk==null||bk>7))$('#main').insertAdjacentHTML('afterbegin','<div class="note bkwarn"><span>'+(bk==null?'还没有备份过。':'已经 '+bk+' 天没备份。')+'数据只存在这台设备里。</span><button class="btn sm pri" data-act="backup">现在备份</button></div>');
+  [].forEach.call(document.querySelectorAll('#main table'),function(tb){var hs=[].map.call(tb.querySelectorAll('th'),function(x){return x.textContent});[].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){[].forEach.call(tr.children,function(td,i){td.setAttribute('data-l',hs[i]||'')})})});
+  if(fid==='cq'||fid==='lq'){var el=$('#'+fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}}
+
+/* ---------- 导入导出 ---------- */
+function needX(cb){if(window.XLSX)return cb();toast('正在准备 Excel 组件…');var s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=function(){cb()};s.onerror=function(){s.remove();alertBox('Excel 组件没加载出来','请连上网络后再点一次。')};document.head.appendChild(s)}
+var TOUCH=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function download(name,blob){var f;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+  if(TOUCH&&f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')dl(name,blob)});return}dl(name,blob)}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function loanSheetRows(ls){return ls.map(function(l){var c=cust(l.custId)||{};var o={};o['客户姓名']=c.name||'';o['电话']=c.phone||'';o['当票号']=l.ticket||'';o['房产地址']=l.addr||'';o['面积(㎡)']=l.area==null?'':l.area;o['估价(元)']=l.appraisal==null?'':l.appraisal/100;o['当金(元)']=l.amount/100;o['起始日']=l.start;o['到期日']=l.end;o['状态']=l.status;o['抵押登记']=l.mortgage||'未办';o['备注']=l.note||'';return o})}
+function buildBook(){var wb=XLSX.utils.book_new();function add(name,rows,cols){var ws=XLSX.utils.json_to_sheet(rows,{header:cols});ws['!cols']=cols.map(function(c){return {wch:Math.max(10,c.length*2+4)}});XLSX.utils.book_append_sheet(wb,ws,name)}
+  var byEnd=function(a,b){return a.end<b.end?-1:1};
+  add('当票台账',loanSheetRows(db.loans.slice().sort(byEnd)),C.COLS);
+  add('近60天到期',loanSheetRows(overdue().concat(dueSoon())).map(function(r,i){var l=overdue().concat(dueSoon())[i];r['到期情况']=st(l).label;return r}),C.COLS.concat(['到期情况']));
+  add('客户',db.customers.map(function(c){var on=db.loans.filter(function(l){return l.custId===c.id&&l.status==='在当'});return {'客户姓名':c.name,'电话':c.phone||'','来源':c.source||'','在当笔数':on.length,'在当金额(元)':sum(on)/100,'备注':c.note||''}}),['客户姓名','电话','来源','在当笔数','在当金额(元)','备注']);
+  add('计划',db.plans.slice().sort(function(a,b){return a.due<b.due?-1:1}).map(function(p){return {'日期':p.due,'客户':p.custId?cname(p.custId):'','事项':p.text,'状态':p.done?'已完成':'未完成','完成日':p.doneOn||''}}),['日期','客户','事项','状态','完成日']);
+  add('商机',db.opps.map(function(o){var c=cust(o.custId)||{};return {'客户姓名':c.name||'','电话':c.phone||'','阶段':o.stage,'意向金额(元)':o.amount==null?'':o.amount/100,'房产/需求':o.need||'','下次跟进日':o.next||'','备注':o.note||''}}),['客户姓名','电话','阶段','意向金额(元)','房产/需求','下次跟进日','备注']);
+  return wb}
+function xlsxBlob(wb){return new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function template(){var wb=XLSX.utils.book_new(),ex={};C.COLS.forEach(function(k){ex[k]=''});ex['客户姓名']='示例：张三（导入前删掉这一行）';ex['电话']='13800000000';ex['当票号']='DP2026001';ex['房产地址']='XX市XX区XX小区1-1-101';ex['面积(㎡)']=98.5;ex['估价(元)']=1200000;ex['当金(元)']=500000;ex['起始日']='2026-06-01';ex['到期日']='2026-12-01';ex['状态']='在当';ex['抵押登记']='已办';ex['备注']='';
+  var ws=XLSX.utils.json_to_sheet([ex],{header:C.COLS});ws['!cols']=C.COLS.map(function(){return {wch:16}});XLSX.utils.book_append_sheet(wb,ws,'当票台账');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['列','怎么填'],['客户姓名','必填'],['当金(元)','必填。数字，或写 50万'],['起始日 / 到期日','必填。2026-06-01、2026/6/1、2026年6月1日 都可以'],['状态','在当 / 赎当 / 绝当，不填算在当'],['抵押登记','已办 / 未办，不填算未办'],['其他列','可不填'],['注意','第一行表头不要改；一行一笔当票；同一客户多笔就写多行']]),'填写说明');return wb}
+function importFile(file){var rd=new FileReader();rd.onerror=function(){alertBox('读不了这个文件','请确认是 Excel 文件')};
+  rd.onload=function(){var rows;try{var wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});var ws=wb.Sheets['当票台账']||wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true})}catch(e){return alertBox('读不了这个文件','请确认是按模板填的 Excel 文件')}
+    rows=rows.filter(function(r){return String(r['客户姓名']||'').indexOf('示例：')!==0});
+    var miss=['客户姓名','当金(元)','起始日','到期日'].filter(function(k){return rows.length&&!(k in rows[0])});
+    if(!rows.length)return alertBox('表里没有数据','第一张表是空的');
+    if(miss.length)return alertBox('表头不对','缺少这些列：'+miss.join('、')+'。请下载模板对照。');
+    var r=C.validateRows(rows),dup=[],fresh=[],seen={};
+    r.ok.forEach(function(x){var k=x.ticket?'T'+x.ticket:'N'+[x.name,x.phone,x.amount,x.start,x.end,x.addr].join('|');
+      var ex=db.loans.some(function(l){var c=cust(l.custId)||{};return x.ticket?l.ticket===x.ticket:(c.name===x.name&&(c.phone||'')===x.phone&&l.amount===x.amount&&l.start===x.start&&l.end===x.end&&(l.addr||'')===x.addr)});
+      if(ex||seen[k])dup.push(x);else{seen[k]=1;fresh.push(x)}});
+    var d=dlg('<div class="dh">导入预览</div><div class="db"><div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><span>可导入</span><b class="num">'+fresh.length+' 笔 · '+C.fmtMoney(fresh.reduce(function(s,x){return s+x.amount},0))+'</b></div><div><span>重复，跳过</span><b class="num">'+dup.length+' 笔</b></div><div><span>有错</span><b class="num">'+r.errs.length+' 行</b></div></div>'
+      +(r.errs.length?'<p class="err">有错的行必须先在 Excel 里改好，改完再导入，否则一笔都不会导入。</p><div class="tablewrap" style="max-height:240px;margin-top:8px"><table><thead><tr><th>行号</th><th>问题</th></tr></thead><tbody>'+r.errs.map(function(e){return '<tr><td class="num">'+e.row+'</td><td>'+esc(e.msg)+'</td></tr>'}).join('')+'</tbody></table></div>':'')
+      +'</div><div class="df"><button class="btn" data-x>取消</button><button class="btn pri" data-ok'+(r.errs.length||!fresh.length?' disabled':'')+'>导入 '+fresh.length+' 笔</button></div>');
+    $('[data-x]',d).onclick=function(){d.close()};
+    $('[data-ok]',d).onclick=function(){snap();fresh.forEach(function(x){var c=db.customers.find(function(c){return c.name===x.name&&(!x.phone||!c.phone||c.phone===x.phone)});if(!c){c={id:uid(),name:x.name,phone:x.phone,note:'',created:TODAY};db.customers.push(c)}else if(!c.phone&&x.phone)c.phone=x.phone;
+        db.loans.push({id:uid(),custId:c.id,ticket:x.ticket,addr:x.addr,area:x.area,appraisal:x.appraisal,amount:x.amount,start:x.start,end:x.end,status:x.status,mortgage:x.mortgage,note:x.note,renewals:[]})});
+      d.close();if(save()){ui.tab='loans';ui.lf='全部';render();toast('已导入 '+fresh.length+' 笔',true)}}};
+  rd.readAsArrayBuffer(file)}
+function restoreFile(file){var rd=new FileReader();rd.onload=function(){var d;try{d=JSON.parse(rd.result)}catch(e){}
+    if(!d||d.v!==1||!Array.isArray(d.customers)||!Array.isArray(d.loans)||d.loans.some(function(l){return !Number.isInteger(l.amount)||!C.parseYmd(l.start)||!C.parseYmd(l.end)}))return alertBox('不是有效的备份文件','请选择本工具「备份」导出的 .json 文件');
+    confirmBox('用备份覆盖当前数据？','备份里有 '+d.customers.length+' 位客户、'+d.loans.length+' 笔当票。当前的 '+db.customers.length+' 位客户、'+db.loans.length+' 笔当票会被替换。8 秒内可撤销。','覆盖',function(){snap();db=d;['plans','opps'].forEach(function(k){if(!Array.isArray(db[k]))db[k]=[]});save();render();toast('已恢复备份',true)})};rd.readAsText(file)}
+
+/* ---------- 事件 ---------- */
+function byId(a,id){return db[a].find(function(x){return x.id===id})}
+var ACT={
+ cust:function(id){ui.cust=id;ui.tab='customers';render()},goloans:function(id,el){ui.tab='loans';ui.lf=el.dataset.f;ui.lq='';render()},
+ calmon:function(id){ui.cm=id;ui.cd=null;render()},calday:function(id){ui.cd=id;render()},
+ newcust:function(){custForm()},editcust:function(id){custForm(cust(id))},newloan:function(id){loanForm(null,id)},editloan:function(id){loanForm(byId('loans',id))},
+ renew:function(id){renewForm(byId('loans',id))},redeem:function(id){closeLoan(byId('loans',id),'赎当')},forfeit:function(id){closeLoan(byId('loans',id),'绝当')},
+ newplan:function(){planForm()},planfor:function(id){planForm(null,{custId:id,due:C.addDays(TODAY,1)})},editplan:function(id){planForm(byId('plans',id))},
+ done:function(id){snap();var p=byId('plans',id);p.done=true;p.doneOn=TODAY;save();render();toast('已完成',true)},undone:function(id){var p=byId('plans',id);p.done=false;p.doneOn=null;save();render()},
+ newopp:function(){oppForm()},editopp:function(id){oppForm(byId('opps',id))},oppprev:function(id){snap();var o=byId('opps',id);o.stage=STAGES[Math.max(STAGES.indexOf(o.stage)-1,0)];save();render();toast('已退回「'+o.stage+'」',true)},oppnext:function(id){snap();var o=byId('opps',id);o.stage=STAGES[Math.min(STAGES.indexOf(o.stage)+1,STAGES.length-1)];save();render();toast('已移到「'+o.stage+'」',true)},
+ xlsx:function(){needX(function(){download('典当台账_'+TODAY+'.xlsx',xlsxBlob(buildBook()))})},tpl:function(){needX(function(){download('当票导入模板.xlsx',xlsxBlob(template()))})},
+ imp:function(){$('#fimp').click()},restore:function(){$('#frest').click()},
+ backup:function(){db.lastBackup=TODAY;save();download('典当跟进备份_'+TODAY+'.json',new Blob([JSON.stringify(db)],{type:'application/json'}));render()},
+ demo:function(){if(db.customers.length+db.loans.length+db.plans.length+db.opps.length)return;snap();db=demoData();db.demo=true;if(save()){ui.tab='today';render();toast('已载入演示数据')}},
+ wipe:function(){confirmBox('清空全部数据？','将删除 '+db.customers.length+' 位客户、'+db.loans.length+' 笔当票、'+db.plans.length+' 条计划、'+db.opps.length+' 条商机。请先备份。8 秒内可撤销，之后无法找回。','全部清空',function(){snap();db=blank();ui.cust=null;save();render();toast('已清空',true)})}};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){ui.tab=t.dataset.tab;render();return}
+  var b=e.target.closest('[data-act]');if(b&&!b.closest('dialog')&&ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.id,b)});
+document.addEventListener('input',function(e){if(e.target.id==='cq'){ui.q=e.target.value;ui.cust=null;render()}if(e.target.id==='lq'){ui.lq=e.target.value;render()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='lf'){ui.lf=t.value;render()}
+  if(t.id==='fimp'&&t.files[0]){var f1=t.files[0];needX(function(){importFile(f1)});t.value=''}if(t.id==='frest'&&t.files[0]){restoreFile(t.files[0]);t.value=''}});
+$('#quick').addEventListener('submit',function(e){e.preventDefault();var i=$('#qi'),v=i.value.trim();if(!v){planForm();return}var r=C.parseQuick(v,db.customers,TODAY);i.value='';planForm(null,{custId:r.custId,due:r.due,text:r.text||v})});
+var tipEl=document.createElement('div');tipEl.className='tip';tipEl.hidden=true;document.body.appendChild(tipEl);
+function showTip(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tipEl.hidden=true;return}tipEl.textContent=t.dataset.tip;tipEl.hidden=false;var r=t.getBoundingClientRect(),w=tipEl.offsetWidth,x=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8)),y=r.top-tipEl.offsetHeight-8;if(y<8)y=r.bottom+8;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+document.addEventListener('mouseover',showTip);document.addEventListener('focusin',showTip);document.addEventListener('click',function(){tipEl.hidden=true},true);document.addEventListener('scroll',function(){tipEl.hidden=true},true);
+window.addEventListener('storage',function(e){if(e.key===KEY){load();render()}});
+window.__app={get db(){return db},set:function(d){db=d;save();render()},buildBook:buildBook,template:template,importFile:importFile,today:TODAY};
+/* ---------- 银行贷款到期 ---------- */
+var BT=['信贷','房贷','抵押'],BCOLS=['客户姓名','身份证/统一社会信用代码','电话号码','银行机构/个人','借款余额(元)','到期日','贷款方式','备注'];
+function bst(b){return C.loanState({status:'在当',end:b.end},TODAY)}
+function bankSoon(){return db.banks.filter(function(b){var d=bst(b).days;return d>=0&&d<=60}).sort(function(a,b){return a.end<b.end?-1:1})}
+function bankRow(b){return '<div class="row"><div><div class="t">'+esc(b.name)+' <span class="num">'+C.fmtMoney(b.balance)+'</span> '+tag({status:'在当',end:b.end})+(b.opp?' <span class="tag later">已转商机</span>':'')+'</div><div class="d small clamp">'+esc(md(b.end))+' 到期'+[b.bank,b.type,b.phone,b.idno,b.note].filter(Boolean).map(function(x){return ' · '+esc(x)}).join('')+'</div></div><div class="acts">'+(b.opp?'':'<button class="btn sm" data-act="bankopp" data-id="'+b.id+'">转商机</button>')+'<button class="btn sm" data-act="editbank" data-id="'+b.id+'">编辑</button></div></div>'}
+function bankForm(b){var isNew=!b;b=b||{type:BT[0]};
+  formModal(isNew?'新增银行贷款到期':'编辑银行贷款到期',[{k:'name',label:'客户姓名',required:true,value:b.name},{k:'phone',label:'电话号码',value:b.phone},{k:'idno',label:'身份证/统一社会信用代码',value:b.idno},{k:'bank',label:'银行机构/个人',value:b.bank},{k:'balance',label:'借款余额',type:'money',value:b.balance==null?'':b.balance/100},{k:'end',label:'到期日',type:'date',required:true,value:b.end},{k:'type',label:'贷款方式',type:'select',options:BT,value:b.type},{k:'note',label:'备注',value:b.note}],function(o){
+    snap();if(isNew){b={id:uid()};db.banks.push(b)}['name','phone','idno','bank','balance','end','type','note'].forEach(function(k){b[k]=o[k]});if(!save())return '保存失败';toast(isNew?'已新增':'已保存')},
+    {del:isNew?null:function(){snap();db.banks=db.banks.filter(function(x){return x!==b});save();render();toast('已删除',true)}})}
+function pBanks(){var f=ui.bf||'全部',q=(ui.bq||'').trim(),ls=db.banks.filter(function(b){var d=bst(b).days;return (f==='全部'||(f==='60天内到期'?d>=0&&d<=60:d<0))&&(!q||(b.name+(b.phone||'')+(b.bank||'')+(b.idno||'')).indexOf(q)>=0)}).sort(function(a,b){return a.end<b.end?-1:1});
+  return '<div class="toolbar"><h1 style="margin:0;flex:1">银行到期</h1><input id="bq" placeholder="搜姓名、电话、银行" value="'+esc(q)+'" aria-label="搜索"><select id="bf" aria-label="筛选">'+['全部','60天内到期','已过期'].map(function(x){return '<option'+(x===f?' selected':'')+'>'+x+'</option>'}).join('')+'</select><button class="btn" data-act="btpl">下载模板</button><button class="btn" data-act="bimp">导入 Excel</button><button class="btn pri" data-act="newbank">＋银行到期</button></div>'
+   +'<p class="muted small">'+ls.length+' 条 · 余额 '+C.fmtWan(ls.reduce(function(s,b){return s+(b.balance||0)},0))+' · 60 天内到期 '+bankSoon().length+' 条</p>'+panel(ls.map(bankRow),'还没有记录。点「导入 Excel」导入现有表格，或点「＋银行到期」手动加')+'<input type="file" id="fbank" accept=".xlsx,.xls,.csv" hidden>'}
+function bankHome(){var s=bankSoon();return '<h2 style="margin-top:24px">银行贷款 60 天内到期 <span class="muted small">'+s.length+' 条 · 该联系了</span> <button class="btn sm" data-tab="banks">全部</button></h2>'+panel(s.slice(0,8).map(bankRow),'60 天内没有到期的银行贷款')}
+function bankImport(file){var rd=new FileReader();rd.onload=function(){var rows;try{var wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:true})}catch(e){return alertBox('读不了这个文件','请确认是 Excel 文件')}
+    rows=rows.filter(function(r){return Object.keys(r).every(function(k){return String(r[k]).indexOf('示例：')!==0})});
+    if(!rows.length)return alertBox('表里没有数据','第一张表是空的');
+    var keys=Object.keys(rows[0]),col=function(re){return keys.find(function(k){return re.test(k)})},K={name:col(/姓名|客户|名称/),idno:col(/身份证|信用代码|证件/),phone:col(/电话|手机|联系方式/),bank:col(/银行|机构/),balance:col(/余额|金额/),end:col(/到期|期限/),type:col(/方式|类型/),note:col(/备注/)};
+    if(!K.name||!K.end)return alertBox('表头不对','至少要有「客户姓名」和「到期日」两列。可下载模板对照。');
+    var ok=[],errs=[],dup=0,wan=K.balance&&/万/.test(K.balance);
+    rows.forEach(function(r,i){var g=function(k){return K[k]?String(r[K[k]]==null?'':r[K[k]]).trim():''},name=g('name'),end=C.lastDate(K.end?r[K.end]:''),bv=g('balance'),bal=bv?C.parseMoney(wan&&!/[万亿]/.test(bv)?bv+'万':bv):null,e=[];
+      if(!name&&!g('end')&&!bv)return;if(!name)e.push('缺客户姓名');if(!end)e.push('到期日看不懂：'+g('end'));if(bv&&bal==null)e.push('借款余额看不懂：'+bv);
+      if(e.length)return errs.push({row:i+2,msg:e.join('；')});
+      var x={name:name,idno:g('idno'),phone:g('phone'),bank:g('bank'),balance:bal,end:end,type:g('type'),note:g('note')},same=function(b){return b.name===x.name&&b.end===x.end&&(b.balance||0)===(x.balance||0)&&(b.bank||'')===x.bank};
+      if(db.banks.some(same)||ok.some(same))dup++;else ok.push(x)});
+    var d=dlg('<div class="dh">导入预览</div><div class="db"><div class="kv" style="grid-template-columns:repeat(3,1fr)"><div><span>可导入</span><b class="num">'+ok.length+' 条</b></div><div><span>重复，跳过</span><b class="num">'+dup+' 条</b></div><div><span>有错</span><b class="num">'+errs.length+' 行</b></div></div>'
+      +(errs.length?'<p class="err">有错的行先在 Excel 里改好再导入，否则一条都不会导入。</p><div class="tablewrap" style="max-height:240px;margin-top:8px"><table><thead><tr><th>行号</th><th>问题</th></tr></thead><tbody>'+errs.map(function(e){return '<tr><td class="num">'+e.row+'</td><td>'+esc(e.msg)+'</td></tr>'}).join('')+'</tbody></table></div>':'')
+      +'</div><div class="df"><button class="btn" data-x>取消</button><button class="btn pri" data-ok'+(errs.length||!ok.length?' disabled':'')+'>导入 '+ok.length+' 条</button></div>');
+    $('[data-x]',d).onclick=function(){d.close()};
+    $('[data-ok]',d).onclick=function(){snap();ok.forEach(function(x){x.id=uid();db.banks.push(x)});d.close();if(save()){ui.bf='全部';render();toast('已导入 '+ok.length+' 条',true)}}};
+  rd.readAsArrayBuffer(file)}
+function bankTpl(){var wb=XLSX.utils.book_new(),ex={};BCOLS.forEach(function(k){ex[k]=''});ex['客户姓名']='示例：张三（导入前删掉这一行）';ex['身份证/统一社会信用代码']='5101**********1234';ex['电话号码']='13800000000';ex['银行机构/个人']='XX银行';ex['借款余额(元)']=800000;ex['到期日']='20260101-20270102';ex['贷款方式']='房贷';
+  var ws=XLSX.utils.json_to_sheet([ex],{header:BCOLS});ws['!cols']=BCOLS.map(function(){return {wch:20}});XLSX.utils.book_append_sheet(wb,ws,'银行到期');return wb}
+ACT.newbank=function(){bankForm()};ACT.editbank=function(id){bankForm(byId('banks',id))};ACT.bimp=function(){$('#fbank').click()};ACT.btpl=function(){needX(function(){download('银行到期导入模板.xlsx',xlsxBlob(bankTpl()))})};
+ACT.bankopp=function(id){var b=byId('banks',id);snap();var c=getOrMakeCust(b.name,b.phone);db.opps.push({id:uid(),custId:c.id,stage:STAGES[0],amount:b.balance,need:[b.bank,b.type,b.end+' 到期'].filter(Boolean).join(' '),next:TODAY,note:''});b.opp=true;save();render();toast('已加入商机「'+STAGES[0]+'」',true)};
+document.addEventListener('input',function(e){if(e.target.id==='bq'){ui.bq=e.target.value;render();var el=$('#bq');el.focus();el.setSelectionRange(el.value.length,el.value.length)}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='bf'){ui.bf=t.value;render()}if(t.id==='fbank'&&t.files[0]){var f2=t.files[0];needX(function(){bankImport(f2)});t.value=''}});
+TABS[0][2]=function(){return pToday()+bankHome()};TABS.splice(5,0,['banks','银行到期',pBanks]);
+var _dd=demoData;demoData=function(){var d=_dd(),A=C.addDays;d.banks=[['钱先生（演示）','XX银行',80,12,'房贷'],['吴女士（演示）','XX农商行',150,38,'抵押'],['郑总（演示）','个人',60,55,'信贷'],['冯先生（演示）','XX银行',200,120,'抵押']].map(function(x,i){return {id:'b'+i,name:x[0],phone:'1390000200'+i,idno:'',bank:x[1],balance:x[2]*1000000,end:A(TODAY,x[3]),type:x[4],note:''}});return d};
+var _bb=buildBook;buildBook=function(){var wb=_bb(),rows=db.banks.slice().sort(function(a,b){return a.end<b.end?-1:1}).map(function(b){var o={};o[BCOLS[0]]=b.name;o[BCOLS[1]]=b.idno||'';o[BCOLS[2]]=b.phone||'';o[BCOLS[3]]=b.bank||'';o[BCOLS[4]]=b.balance==null?'':b.balance/100;o[BCOLS[5]]=b.end;o[BCOLS[6]]=b.type||'';o[BCOLS[7]]=b.note||'';o['到期情况']=bst(b).label;return o});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:BCOLS.concat(['到期情况'])}),'银行到期');return wb};
+var FIRST=false;try{FIRST=localStorage.getItem(KEY)===null}catch(e){}
+load();if(FIRST&&qs.get('demo')!=='0'){db=demoData();db.demo=true;save()}render();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

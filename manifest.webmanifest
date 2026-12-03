@@ -1,0 +1,1 @@
+{"name": "典当客户跟进", "short_name": "典当跟进", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#6d28d9", "lang": "zh-CN", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
