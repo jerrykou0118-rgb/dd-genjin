@@ -203,6 +203,7 @@ button.day:hover{background:var(--color-paper)}.day.on{background:var(--color-ac
 @media (max-width:960px){.home2{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 手机 ---------- */
+nav svg{display:none}
 .bkwarn{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 @media (max-width:640px){
 html{-webkit-text-size-adjust:100%}
@@ -219,7 +220,21 @@ dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 24px - env(safe-area-in
 #main td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right;max-width:none;min-width:0;white-space:normal}
 #main td::before{content:attr(data-l);color:var(--color-muted);font-size:13px;flex:none;text-align:left}
 #main td:empty{display:none}
+#main td:first-child{font-size:16px;font-weight:600;padding-bottom:6px;align-items:baseline}#main td:first-child::before{display:none}
+#main td:last-child{justify-content:flex-end;flex-wrap:wrap;padding-top:8px}#main td:last-child::before{display:none}
+*{-webkit-tap-highlight-color:transparent}
+nav{background:color-mix(in srgb,var(--color-paper) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;background:none!important;color:var(--color-muted)}
+nav button[aria-current]{color:var(--color-accent);font-weight:600}
+nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button:active svg,.btn:active,.stat:active{transform:scale(.96)}
+.hometb h1{flex:1 0 100%!important;font-size:22px}.hometb .btn{flex:1;padding-inline:4px;white-space:nowrap}
+.stats{gap:10px}.stat{padding:14px 16px}
+.board{grid-template-columns:repeat(5,82vw);scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 6px;scroll-padding:0 12px;scrollbar-width:none}.board>*{scroll-snap-align:start}
+dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:calc(100dvh - 20px - env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
+dialog[open]{animation:sheet .32s cubic-bezier(.32,.72,0,1)}
 }
+@keyframes sheet{from{transform:translateY(100%)}}
 </style>
 </head>
 <body>
@@ -431,7 +446,7 @@ function panel(rows,empty){return '<div class="panel">'+(rows.length?rows.join('
 function pToday(){var a=active(),od=overdue(),ds=dueSoon(),h='';
   var plans=db.plans.filter(function(p){return !p.done&&p.due<=TODAY}).sort(function(x,y){return x.due<y.due?-1:1});
   if(db.demo)h+='<div class="note" style="margin-bottom:12px;display:flex;align-items:center;gap:12px"><span style="flex:1">现在看到的是演示数据（假名假地址）。正式使用前先清空。</span><button class="btn sm" data-act="wipe">清空演示数据</button></div>';
-  h+='<div class="toolbar"><h1 style="margin:0;flex:1">'+md(TODAY)+'</h1><button class="btn" data-act="newbank">＋银行到期</button><button class="btn pri" data-act="newloan">＋当票</button><button class="btn" data-act="newcust">＋客户</button></div><div class="stats">'
+  h+='<div class="toolbar hometb"><h1 style="margin:0;flex:1">'+md(TODAY)+'</h1><button class="btn" data-act="newbank">＋银行到期</button><button class="btn pri" data-act="newloan">＋当票</button><button class="btn" data-act="newcust">＋客户</button></div><div class="stats">'
    +'<button class="stat" data-act="goloans" data-f="在当"><b>'+a.length+'</b><span>在当笔数</span></button>'
    +'<button class="stat acc" data-act="goloans" data-f="在当"><b>'+C.fmtWan(sum(a))+'</b><span>在当总额</span></button>'
    +'<button class="stat" data-act="goloans" data-f="60天内到期"><b>'+ds.length+'</b><span>60 天内到期 · '+C.fmtWan(sum(ds))+'</span></button>'
@@ -508,9 +523,10 @@ function calBlock(){var ym=ui.cm||TODAY.slice(0,7),first=ym+'-01',n=C.diffDays(f
   if(sel){var sl=db.loans.filter(function(l){return l.end===sel}),sp=db.plans.filter(function(p){return p.due===sel});
     h+='<h2>'+md(sel)+'</h2>'+panel(sl.map(loanRow).concat(sp.map(planRow)),'这天没有到期的当票和计划')}
   return h}
+var NAVI={today:'M4 7h16v13H4zM4 11h16M8 4v4M16 4v4',customers:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c1-4 4-5.5 8-5.5s7 1.5 8 5.5',loans:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',plans:'M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8',opps:'M4 19V9M10 19V5M16 19v-7M21 19H3',banks:'M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18',data:'M12 4v11M8 11l4 4 4-4M5 20h14'};
 var TABS=[['today','今天',pToday],['customers','客户',pCustomers],['loans','当票',pLoans],['plans','计划',pPlans],['opps','商机',pOpps],['data','数据',pData]];
 function render(){if(!db.banks)db.banks=[];var t=TABS.find(function(x){return x[0]===ui.tab})||TABS[0];
-  $('#nav').innerHTML=TABS.map(function(x){return '<button data-tab="'+x[0]+'"'+(x[0]===t[0]?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
+  $('#nav').innerHTML=TABS.map(function(x){return '<button data-tab="'+x[0]+'"'+(x[0]===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(NAVI[x[0]]||'')+'"/></svg><span>'+x[1]+'</span></button>'}).join('');
   var act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
   $('#main').innerHTML=t[2]();
   var bk=db.lastBackup?C.diffDays(db.lastBackup,TODAY):null;
