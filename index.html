@@ -203,6 +203,7 @@ button.day:hover{background:var(--color-paper)}.day.on{background:var(--color-ac
 @media (max-width:960px){.home2{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 手机 ---------- */
+.terms{grid-column:1/-1;justify-content:flex-start;margin-top:-4px}
 nav svg{display:none}
 .bkwarn{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 @media (max-width:640px){
@@ -231,7 +232,22 @@ nav button:active svg,.btn:active,.stat:active{transform:scale(.96)}
 .hometb h1{flex:1 0 100%!important;font-size:22px}.hometb .btn{flex:1;padding-inline:4px;white-space:nowrap}
 .stats{gap:10px}.stat{padding:14px 16px}
 .board{grid-template-columns:repeat(5,82vw);scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 6px;scroll-padding:0 12px;scrollbar-width:none}.board>*{scroll-snap-align:start}
-dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:calc(100dvh - 20px - env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
+dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);margin:auto auto calc(10px + env(safe-area-inset-bottom));border-radius:24px;max-height:min(78dvh,calc(100dvh - 60px - env(safe-area-inset-top)))}
+dialog .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+dialog input,dialog select,dialog textarea{border-radius:12px;padding:8px 12px;min-width:0;max-width:100%;box-sizing:border-box}
+dialog input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:26px;padding-inline:8px;font-size:15px}
+dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+dialog .f .hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog .terms .btn{flex:1;padding-inline:0}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog form{display:flex;flex-direction:column;min-height:0;flex:1}
+dialog .db{max-height:none;flex:1;min-height:0;padding:8px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+dialog .dh{padding:16px 16px 6px;flex:none}
+dialog .df{flex:none;padding:10px 16px 14px;border-top:1px solid var(--color-rule);flex-wrap:nowrap}
+dialog .df .btn{flex:1}dialog .df .btn.danger{flex:none}
+dialog textarea{min-height:64px}
+.toolbar h1{white-space:nowrap;font-size:22px}.toolbar:has(h1):has(input) h1{flex:1 0 100%!important}
+dialog .acts:has([data-term],[data-m]) .btn,dialog .db .acts .btn.sm{flex:1;padding-inline:0;white-space:nowrap}
 dialog[open]{animation:sheet .32s cubic-bezier(.32,.72,0,1)}
 }
 @keyframes sheet{from{transform:translateY(100%)}}
@@ -359,7 +375,7 @@ function toast(msg,canUndo){var o=$('.toast');if(o)o.remove();var t=document.cre
 function field(f){var id='f_'+f.k,v=f.value==null?'':f.value,a=' id="'+id+'" name="'+f.k+'"'+(f.required?' required':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':''),h;
   if(f.type==='select')h='<select'+a+'>'+f.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
   else if(f.type==='textarea')h='<textarea'+a+'>'+esc(v)+'</textarea>';
-  else h='<input'+a+' type="'+(f.type==='date'?'date':'text')+'"'+(f.type==='money'||f.type==='num'?' inputmode="decimal"':'')+(f.list?' list="'+f.list+'" autocomplete="off"':'')+' value="'+esc(v)+'">';
+  else h='<input'+a+' type="'+(f.type==='date'?'date':'text')+'"'+(f.type==='money'||f.type==='num'?' inputmode="decimal"':'')+(f.k==='phone'?' inputmode="tel"':'')+(f.list?' list="'+f.list+'"':'')+' autocomplete="off" autocorrect="off"'+' value="'+esc(v)+'">';
   return '<div class="f'+(f.full?' full':'')+'"><label for="'+id+'">'+esc(f.label)+(f.required?' *':'')+'</label>'+h+(f.type==='money'?'<div class="hint num" data-money="'+f.k+'"></div>':'')+(f.extra||'')+'</div>'}
 function formModal(title,fields,onOk,opt){opt=opt||{};
   var d=dlg('<form novalidate><div class="dh">'+esc(title)+'</div><div class="db"><div class="grid2">'+fields.map(field).join('')+'</div><div class="err" role="alert"></div></div><div class="df">'+(opt.del?'<button type="button" class="btn danger" data-del style="margin-right:auto">删除</button>':'')+'<button type="button" class="btn" data-x>取消</button><button class="btn pri">'+(opt.ok||'保存')+'</button></div></form>'
@@ -381,7 +397,7 @@ function formModal(title,fields,onOk,opt){opt=opt||{};
     if(!err)err=onOk(o)||'';
     if(err){$('.err',d).textContent=err;return}
     d.close();render()});
-  var first=fm.querySelector('input,select,textarea');if(first)first.focus();return d}
+  var first=fm.querySelector('input,select,textarea');if(first&&!matchMedia('(pointer:coarse)').matches)first.focus();return d}
 
 /* ---------- 各种表单 ---------- */
 function getOrMakeCust(label,phone){var c=findCustByLabel(label);if(c){if(phone&&!c.phone)c.phone=phone;return c}c={id:uid(),name:label.trim(),phone:phone||'',note:'',created:TODAY};db.customers.push(c);return c}
@@ -391,9 +407,9 @@ function custForm(c){var isNew=!c;c=c||{};
     snap();if(isNew){c={id:uid(),created:TODAY};db.customers.push(c)}c.name=o.name;c.phone=o.phone;c.source=o.source;c.note=o.note;ui.cust=c.id;if(!save())return '保存失败';toast(isNew?'已新增客户':'已保存')},
     {del:isNew?null:function(){var n=db.loans.filter(function(l){return l.custId===c.id}).length;confirmBox('删除客户「'+c.name+'」？','会同时删除该客户的 '+n+' 笔当票和全部计划、商机。删除后 8 秒内可撤销。','删除',function(){snap();db.customers=db.customers.filter(function(x){return x!==c});['loans','plans','opps'].forEach(function(k){db[k]=db[k].filter(function(x){return x.custId!==c.id})});ui.cust=null;save();render();toast('已删除客户',true)})}})}
 function loanForm(l,custId){var isNew=!l;l=l||{start:TODAY,end:C.addMonths(TODAY,6),mortgage:'未办',status:'在当'};var c=cust(l.custId||custId);
-  var terms='<div class="acts" style="justify-content:flex-start;margin-top:6px" role="group" aria-label="当期">'+[1,3,6,12].map(function(m){return '<button type="button" class="btn sm" data-term="'+m+'">'+m+' 个月</button>'}).join('')+'</div>';
+  var terms='<div class="acts terms" role="group" aria-label="当期">'+[1,3,6,12].map(function(m){return '<button type="button" class="btn sm" data-term="'+m+'">'+m+' 个月</button>'}).join('')+'</div>';
   formModal(isNew?'新增当票':'编辑当票',[
-    {k:'cust',label:'客户姓名',required:true,value:c?clabel(c):'',list:'custlist',ph:'输入姓名，老客户会自动匹配'},{k:'phone',label:'电话',value:c?c.phone:''},
+    {k:'cust',label:'客户姓名',required:true,value:c?clabel(c):'',list:'custlist',ph:'姓名'},{k:'phone',label:'电话',value:c?c.phone:''},
     {k:'amount',label:'当金（元）',type:'money',required:true,value:l.amount!=null?String(l.amount/100):''},{k:'appraisal',label:'房产估价（元）',type:'money',value:l.appraisal!=null?String(l.appraisal/100):''},
     {k:'start',label:'起始日',type:'date',required:true,value:l.start},{k:'end',label:'到期日',type:'date',required:true,value:l.end,extra:terms},
     {k:'addr',label:'房产地址',value:l.addr,full:true},{k:'area',label:'面积（㎡）',type:'num',value:l.area},{k:'mortgage',label:'抵押登记',type:'select',options:['未办','已办'],value:l.mortgage||'未办'},
@@ -403,7 +419,7 @@ function loanForm(l,custId){var isNew=!l;l=l||{start:TODAY,end:C.addMonths(TODAY
     snap();var cu=getOrMakeCust(o.cust,o.phone);if(isNew){l={id:uid(),renewals:[]};db.loans.push(l)}
     l.custId=cu.id;l.amount=o.amount;l.appraisal=o.appraisal;l.start=o.start;l.end=o.end;l.addr=o.addr;l.area=o.area;l.mortgage=o.mortgage;l.ticket=o.ticket;l.status=o.status;l.note=o.note;
     if(!save())return '保存失败';toast(isNew?'已新增当票':'已保存')},
-    {init:function(fm,d){d.addEventListener('click',function(e){var b=e.target.closest('[data-term]');if(!b)return;var s=fm.elements.start.value;if(C.parseYmd(s))fm.elements.end.value=C.addMonths(s,+b.dataset.term)});
+    {init:function(fm,d){var tg=fm.querySelector('.terms');tg.closest('.f').after(tg);d.addEventListener('click',function(e){var b=e.target.closest('[data-term]');if(!b)return;var s=fm.elements.start.value;if(C.parseYmd(s))fm.elements.end.value=C.addMonths(s,+b.dataset.term)});
       fm.elements.cust.addEventListener('change',function(){var x=findCustByLabel(this.value);if(x&&x.phone)fm.elements.phone.value=x.phone})},
      del:isNew?null:function(){confirmBox('删除这笔当票？',cname(l.custId)+'，当金 '+C.fmtMoney(l.amount)+'。删除后 8 秒内可撤销。','删除',function(){snap();db.loans=db.loans.filter(function(x){return x!==l});save();render();toast('已删除当票',true)})}})}
 function renewForm(l){var terms='<div class="acts" style="justify-content:flex-start;margin-top:6px">'+[1,3,6,12].map(function(m){return '<button type="button" class="btn sm" data-term="'+m+'">续 '+m+' 个月</button>'}).join('')+'</div>';
